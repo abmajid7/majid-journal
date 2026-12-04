@@ -1,0 +1,26 @@
+title: Still Becoming
+author: Abdul Majid
+description: Thoughts, stories, reflections and words collected along the way.
+url: https://abmajid7.github.io
+baseurl: /majid-journal
+lang: en
+
+markdown: kramdown
+permalink: /journal/:year/:month/:day/:title/
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: default
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - vendor

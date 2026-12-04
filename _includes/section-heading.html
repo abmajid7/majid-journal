@@ -1,0 +1,9 @@
+<header class="section-heading">
+  {% if include.kicker %}
+    <p class="eyebrow">{{ include.kicker }}</p>
+  {% endif %}
+  <h2 id="{{ include.id }}">{{ include.title }}</h2>
+  {% if include.description %}
+    <p class="section-heading__description">{{ include.description }}</p>
+  {% endif %}
+</header>
