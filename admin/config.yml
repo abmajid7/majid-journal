@@ -1,0 +1,78 @@
+backend:
+  name: turbo-github
+  turbo_site_id: 2065d2ab-8784-4145-bd23-8315891208f8
+  branch: main
+
+media_folder: assets/images
+public_folder: /assets/images
+
+collections:
+  - name: journal
+    label: Journal
+    folder: _posts
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - { label: Layout, name: layout, widget: hidden, default: entry }
+      - { label: Title, name: title, widget: string }
+      - { label: Date, name: date, widget: datetime, format: "YYYY-MM-DD HH:mm:ss Z", date_format: "YYYY-MM-DD", time_format: "HH:mm" }
+      - { label: Author, name: author, widget: hidden, default: Abdul Majid }
+      - { label: Categories, name: categories, widget: list, required: false }
+      - { label: Body, name: body, widget: markdown }
+
+  - name: thoughts
+    label: My Own Words
+    folder: _thoughts
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: Layout, name: layout, widget: hidden, default: entry }
+      - { label: Title, name: title, widget: string }
+      - { label: Date, name: date, widget: datetime, format: "YYYY-MM-DD HH:mm:ss Z", date_format: "YYYY-MM-DD", time_format: "HH:mm" }
+      - { label: Author, name: author, widget: hidden, default: Abdul Majid }
+      - { label: Categories, name: categories, widget: list, required: false }
+      - { label: Body, name: body, widget: markdown }
+
+  - name: quotes
+    label: Quotations
+    folder: _quotes
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: Layout, name: layout, widget: hidden, default: entry }
+      - { label: Title, name: title, widget: string }
+      - { label: Date Added, name: date, widget: datetime, format: "YYYY-MM-DD HH:mm:ss Z", date_format: "YYYY-MM-DD", time_format: "HH:mm" }
+      - { label: Attribution, name: attribution, widget: string }
+      - { label: Source, name: source, widget: string, required: false }
+      - { label: Categories, name: categories, widget: list, required: false }
+      - { label: Quotation and notes, name: body, widget: markdown }
+
+  - name: urdu_poetry
+    label: Urdu Poetry
+    folder: _urdu_poetry
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: Layout, name: layout, widget: hidden, default: entry }
+      - { label: Title, name: title, widget: string }
+      - { label: Date, name: date, widget: datetime, format: "YYYY-MM-DD HH:mm:ss Z", date_format: "YYYY-MM-DD", time_format: "HH:mm" }
+      - { label: Language, name: lang, widget: hidden, default: ur }
+      - { label: Direction, name: dir, widget: hidden, default: rtl }
+      - { label: Poet or attribution, name: poet, widget: string, required: false }
+      - { label: Categories, name: categories, widget: list, required: false }
+      - { label: Urdu text, name: body, widget: markdown }
+
+  - name: book_reviews
+    label: Book Reviews
+    folder: _book_reviews
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: Layout, name: layout, widget: hidden, default: entry }
+      - { label: Review title, name: title, widget: string }
+      - { label: Date, name: date, widget: datetime, format: "YYYY-MM-DD HH:mm:ss Z", date_format: "YYYY-MM-DD", time_format: "HH:mm" }
+      - { label: Book title, name: book_title, widget: string }
+      - { label: Book author, name: book_author, widget: string, required: false }
+      - { label: Reviewer, name: reviewer, widget: hidden, default: Abdul Majid }
+      - { label: Categories, name: categories, widget: list, required: false }
+      - { label: Review, name: body, widget: markdown }

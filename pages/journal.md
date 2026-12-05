@@ -17,5 +17,12 @@ description: Personal journal entries and reflections by Abdul Majid.
       {% include preview-card.html kicker="Coming soon" title="A first entry" description="A placeholder for a future dated journal entry." %}
       {% include preview-card.html kicker="Coming soon" title="Another reflection" description="More writing will find its way here in time." %}
     </div>
+    {% if site.posts.size > 0 %}
+      <div class="card-grid card-grid--two">
+        {% for entry in site.posts %}
+          {% include content-card.html item=entry label="Journal entry" %}
+        {% endfor %}
+      </div>
+    {% endif %}
   </div>
 </section>

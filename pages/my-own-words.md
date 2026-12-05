@@ -16,4 +16,12 @@ description: Original writing, thoughts, and reflections by Abdul Majid.
     <p class="words-placeholder__text">An author-approved excerpt will be added here.</p>
     <p class="meta">Original work by Abdul Majid.</p>
   </div>
+  {% assign thoughts = site.thoughts | sort: "date" | reverse %}
+  {% if thoughts.size > 0 %}
+    <div class="reading-column card-grid">
+      {% for entry in thoughts %}
+        {% include content-card.html item=entry label="Original thought" %}
+      {% endfor %}
+    </div>
+  {% endif %}
 </section>

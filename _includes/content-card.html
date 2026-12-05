@@ -1,0 +1,17 @@
+<article class="card preview-card" {% if include.item.lang == "ur" %}lang="ur" dir="rtl"{% endif %}>
+  <p class="eyebrow">{{ include.label | escape }}</p>
+  <h3 class="card__title">
+    <a href="{{ include.item.url | relative_url }}">{{ include.item.title | escape }}</a>
+  </h3>
+  <p class="meta">
+    <time datetime="{{ include.item.date | date_to_xmlschema }}">{{ include.item.date | date: "%B %-d, %Y" }}</time>
+    {%- if include.item.author %} · {{ include.item.author | escape }}{% endif -%}
+    {%- if include.item.attribution %} · {{ include.item.attribution | escape }}{% endif -%}
+    {%- if include.item.poet %} · {{ include.item.poet | escape }}{% endif -%}
+    {%- if include.item.reviewer %} · {{ include.item.reviewer | escape }}{% endif -%}
+    {%- if include.item.source %} · {{ include.item.source | escape }}{% endif -%}
+  </p>
+  {% if include.item.excerpt %}
+    <p>{{ include.item.excerpt | strip_html | strip_newlines | truncate: 180 }}</p>
+  {% endif %}
+</article>

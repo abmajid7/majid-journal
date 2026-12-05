@@ -8,6 +8,20 @@ lang: en
 markdown: kramdown
 permalink: /journal/:year/:month/:day/:title/
 
+collections:
+  thoughts:
+    output: true
+    permalink: /my-own-words/:path/
+  quotes:
+    output: true
+    permalink: /quotes/:path/
+  urdu_poetry:
+    output: true
+    permalink: /urdu-and-poetry/:path/
+  book_reviews:
+    output: true
+    permalink: /bookshelf/:path/
+
 defaults:
   - scope:
       path: ""
@@ -18,6 +32,28 @@ defaults:
       type: posts
     values:
       layout: default
+  - scope:
+      path: ""
+      type: thoughts
+    values:
+      layout: entry
+  - scope:
+      path: ""
+      type: quotes
+    values:
+      layout: entry
+  - scope:
+      path: ""
+      type: urdu_poetry
+    values:
+      layout: entry
+      lang: ur
+      dir: rtl
+  - scope:
+      path: ""
+      type: book_reviews
+    values:
+      layout: entry
 
 exclude:
   - Gemfile

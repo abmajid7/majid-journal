@@ -16,5 +16,13 @@ description: Reading notes, book recommendations, and reviews.
     <div class="card-grid">
       {% include preview-card.html kicker="Coming soon" title="A book note" description="A place for a future book title, reading note, or review." %}
     </div>
+    {% assign reviews = site.book_reviews | sort: "date" | reverse %}
+    {% if reviews.size > 0 %}
+      <div class="card-grid">
+        {% for entry in reviews %}
+          {% include content-card.html item=entry label="Book review" %}
+        {% endfor %}
+      </div>
+    {% endif %}
   </div>
 </section>

@@ -1,0 +1,40 @@
+---
+layout: default
+---
+<article class="section-space container" lang="{{ page.lang | default: site.lang | escape }}" dir="{{ page.dir | default: 'ltr' | escape }}">
+  <header class="article-header reading-column">
+    <p class="eyebrow">
+      {%- if page.collection == "posts" -%}
+        Journal
+      {%- elsif page.collection == "thoughts" -%}
+        My Own Words
+      {%- elsif page.collection == "quotes" -%}
+        Quotation
+      {%- elsif page.collection == "urdu_poetry" -%}
+        اردو
+      {%- elsif page.collection == "book_reviews" -%}
+        Book Review
+      {%- endif -%}
+    </p>
+    <h1 class="article-title">{{ page.title | escape }}</h1>
+    <p class="meta">
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
+      {%- if page.author %} · {{ page.author | escape }}{% endif -%}
+      {%- if page.attribution %} · {{ page.attribution | escape }}{% endif -%}
+      {%- if page.poet %} · {{ page.poet | escape }}{% endif -%}
+      {%- if page.reviewer %} · {{ page.reviewer | escape }}{% endif -%}
+    </p>
+    {% if page.source %}
+      <p class="meta">Source: {{ page.source | escape }}</p>
+    {% endif %}
+    {% if page.book_title %}
+      <p class="meta">
+        <cite>{{ page.book_title | escape }}</cite>
+        {% if page.book_author %} by {{ page.book_author | escape }}{% endif %}
+      </p>
+    {% endif %}
+  </header>
+  <div class="reading-column article-content">
+    {{ content }}
+  </div>
+</article>

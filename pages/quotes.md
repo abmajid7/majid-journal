@@ -19,5 +19,13 @@ description: Selected quotations and reading notes.
       </blockquote>
       <figcaption>Source and attribution will be included with each quotation.</figcaption>
     </figure>
+    {% assign quotations = site.quotes | sort: "date" | reverse %}
+    {% if quotations.size > 0 %}
+      <div class="card-grid">
+        {% for entry in quotations %}
+          {% include content-card.html item=entry label="Quotation" %}
+        {% endfor %}
+      </div>
+    {% endif %}
   </div>
 </section>

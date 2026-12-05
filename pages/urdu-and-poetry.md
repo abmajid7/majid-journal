@@ -18,5 +18,13 @@ description: Urdu writing and poetry, presented right-to-left with Nastaliq typo
       <p class="urdu-panel__text">یہاں اپنی اردو تحریر شامل کریں۔</p>
       <p class="urdu-panel__note">یہ صرف ایک نمونہ ہے</p>
     </div>
+    {% assign poems = site.urdu_poetry | sort: "date" | reverse %}
+    {% if poems.size > 0 %}
+      <div class="card-grid">
+        {% for entry in poems %}
+          {% include content-card.html item=entry label="اردو شاعری" %}
+        {% endfor %}
+      </div>
+    {% endif %}
   </div>
 </section>
