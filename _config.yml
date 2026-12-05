@@ -1,8 +1,8 @@
 title: Still Becoming
 author: Abdul Majid
 description: Thoughts, stories, reflections and words collected along the way.
-url: https://abmajid7.github.io
-baseurl: /majid-journal
+url: https://journal.abdulmajid.me
+baseurl: ""
 lang: en
 
 markdown: kramdown
