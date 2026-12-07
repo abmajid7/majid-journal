@@ -2,8 +2,8 @@
 layout: entry
 title: Beyond Grades
 date: 2026-12-07 22:03:00 +05:30
-attribution: Original demonstration text — not a historical quotation
-demo: true
+attribution: Abdul Majid
+demo: false
 featured: true
 categories: []
 ---
