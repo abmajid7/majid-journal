@@ -7,4 +7,4 @@ demo: false
 featured: true
 categories: []
 ---
-> **We should compete for knowledge and wisdom, not for grades.**
+We should compete for knowledge and wisdom, not for grades.
