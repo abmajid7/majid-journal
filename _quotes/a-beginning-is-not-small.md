@@ -1,10 +1,10 @@
 ---
 layout: entry
-title: A Beginning Is Not Small
-date: 2026-12-07 04:14:00 +00:00
-attribution: "Original demonstration text — not a historical quotation"
-categories: [Demonstration, Beginnings]
+title: Beyond Grades
+date: 2026-12-07 22:03:00 +05:30
+attribution: Original demonstration text — not a historical quotation
 demo: true
+featured: true
+categories: []
 ---
-
-> No beginning is small to the person who has finally begun.
+> **We should compete for knowledge and wisdom, not for grades.**
