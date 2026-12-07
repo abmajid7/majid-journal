@@ -2,3 +2,6 @@ links:
   - platform: Instagram
     custom_label: ""
     url: https://www.instagram.com/withmajiid/
+  - platform: Other
+    custom_label: personal website
+    url: https://abdulmajid.me
