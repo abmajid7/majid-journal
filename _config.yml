@@ -1,6 +1,7 @@
 title: Still Becoming
-author: Abdul Majid
-description: Thoughts, stories, reflections and words collected along the way.
+author: Majid
+tagline: On life, literature, and the art of becoming.
+description: A personal journal on life, literature, and the art of becoming.
 url: https://journal.abdulmajid.me
 baseurl: ""
 lang: en
@@ -21,6 +22,9 @@ collections:
   book_reviews:
     output: true
     permalink: /bookshelf/:path/
+  photos:
+    output: true
+    permalink: /photography/:path/
 
 defaults:
   - scope:
@@ -54,9 +58,21 @@ defaults:
       type: book_reviews
     values:
       layout: entry
+  - scope:
+      path: ""
+      type: photos
+    values:
+      layout: entry
 
 exclude:
   - Gemfile
   - Gemfile.lock
   - README.md
+  - "master plan.md"
+  - .env
+  - .env.*
+  - tmp
+  - temp
+  - credentials
+  - credentials.*
   - vendor

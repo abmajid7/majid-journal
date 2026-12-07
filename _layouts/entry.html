@@ -1,29 +1,37 @@
 ---
 layout: default
 ---
-<article class="section-space container" lang="{{ page.lang | default: site.lang | escape }}" dir="{{ page.dir | default: 'ltr' | escape }}">
+{% assign entry_words = content | strip_html | number_of_words %}
+{% assign entry_minutes = entry_words | divided_by: 220.0 | ceil %}
+<article class="entry section-space container{% if page.collection == 'quotes' %} entry--quote{% endif %}{% if page.collection == 'urdu_poetry' %} entry--poetry{% endif %}{% if page.collection == 'photos' %} entry--photo{% endif %}" lang="{{ site.lang | default: 'en' | escape }}" dir="ltr">
   <header class="article-header reading-column">
     <p class="eyebrow">
       {%- if page.collection == "posts" -%}
         Journal
       {%- elsif page.collection == "thoughts" -%}
-        My Own Words
+        Reflections
       {%- elsif page.collection == "quotes" -%}
-        Quotation
+        Quotations
       {%- elsif page.collection == "urdu_poetry" -%}
         اردو
       {%- elsif page.collection == "book_reviews" -%}
-        Book Review
+        Bookshelf entry
       {%- endif -%}
     </p>
-    <h1 class="article-title">{{ page.title | escape }}</h1>
+    <h1 class="article-title" {% if page.collection == "urdu_poetry" %}lang="ur" dir="rtl"{% endif %}>{{ page.title | default: page.book_title | default: page.caption | default: "Untitled" | escape }}</h1>
+    {% if page.subtitle %}<p class="article-subtitle">{{ page.subtitle | escape }}</p>{% endif %}
     <p class="meta">
       <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
-      {%- if page.author %} · {{ page.author | escape }}{% endif -%}
-      {%- if page.attribution %} · {{ page.attribution | escape }}{% endif -%}
+      {%- if page.author and page.demo != true %} · {{ page.author | replace: "Abdul Majid", site.author | escape }}{% endif -%}
+      {%- if page.attribution %} · {{ page.attribution | strip | escape }}{% endif -%}
       {%- if page.poet %} · {{ page.poet | escape }}{% endif -%}
-      {%- if page.reviewer %} · {{ page.reviewer | escape }}{% endif -%}
+      {%- if page.reviewer and page.demo != true %} · {{ page.reviewer | replace: "Abdul Majid", site.author | escape }}{% endif -%}
+      {%- if page.collection == "posts" and entry_minutes > 0 %} · {{ entry_minutes }} min read{% endif -%}
     </p>
+    {% if page.demo %}<p class="demo-badge">Demonstration content · not Majid's original writing</p>{% endif %}
+    {% if page.genre %}<p class="meta">{{ page.genre | escape }}</p>{% endif %}
+    {% if page.reading_status %}<p class="meta">{{ page.reading_status | escape }}</p>{% endif %}
+    {% if page.rating %}<p class="meta" aria-label="Rating: {{ page.rating }} out of 5">{{ page.rating }} / 5</p>{% endif %}
     {% if page.source %}
       <p class="meta">Source: {{ page.source | escape }}</p>
     {% endif %}
@@ -34,7 +42,59 @@ layout: default
       </p>
     {% endif %}
   </header>
-  <div class="reading-column article-content">
+  {% if page.translation %}<p class="reading-column article-introduction" lang="en" dir="ltr">{{ page.translation | escape }}</p>{% endif %}
+  {% if page.image %}
+    <figure class="entry-image reading-column">
+      {% if page.collection == "photos" %}
+        <a class="photo-enlarge" href="{{ page.image | relative_url }}" aria-label="Open full-size photograph: {{ page.title | default: page.caption | escape }}">
+          <img src="{{ page.image | relative_url }}" alt="{{ page.image_alt | default: page.caption | default: page.title | escape }}">
+        </a>
+      {% else %}
+        <img src="{{ page.image | relative_url }}" alt="{{ page.image_alt | default: page.caption | default: page.title | escape }}" loading="lazy">
+      {% endif %}
+      {% if page.caption %}<figcaption>{{ page.caption | escape }}</figcaption>{% endif %}
+    </figure>
+  {% endif %}
+  {% if page.introduction %}<p class="reading-column article-introduction">{{ page.introduction | escape }}</p>{% endif %}
+  {% if page.collection == "photos" and page.image %}
+    <div class="photo-detail reading-column">
+      {% if page.location %}<p class="meta">{{ page.location | escape }}</p>{% endif %}
+      {% if content != "" %}<div class="article-content">{{ content }}</div>{% endif %}
+    </div>
+  {% else %}
+  <div class="reading-column article-content{% if page.collection == 'urdu_poetry' %} article-content--poetry{% endif %}" lang="{{ page.lang | default: site.lang | escape }}" dir="{% if page.dir %}{{ page.dir | escape }}{% elsif page.lang == 'ur' %}rtl{% elsif page.collection == 'quotes' %}auto{% else %}ltr{% endif %}" data-entry-content>
     {{ content }}
   </div>
+  {% endif %}
+  {% if page.collection == "quotes" or page.collection == "posts" or page.collection == "thoughts" or page.collection == "urdu_poetry" or page.collection == "photos" or page.collection == "book_reviews" %}
+    <nav class="entry-actions reading-column" aria-label="Share this entry">
+      <button class="text-button" type="button" data-copy-link>Copy link</button>
+      {% if page.collection == "quotes" %}<button class="text-button" type="button" data-copy-quote>Copy quotation</button>{% endif %}
+      <button class="text-button" type="button" data-share-link>Share</button>
+      {% capture whatsapp_message %}{{ page.title | default: page.book_title | default: site.title }} — {{ site.url }}{{ page.url }}{% endcapture %}
+      <a class="text-button" href="https://wa.me/?text={{ whatsapp_message | strip | uri_escape }}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      <span class="visually-hidden" aria-live="polite" data-action-status></span>
+    </nav>
+  {% endif %}
+  {% assign book_link = page.affiliate_link | default: page.purchase_link | strip %}
+  {% assign book_link_https_prefix = book_link | slice: 0, 8 %}
+  {% assign book_link_http_prefix = book_link | slice: 0, 7 %}
+  {% unless book_link_https_prefix == "https://" or book_link_http_prefix == "http://" %}
+    {% assign book_link = page.purchase_link | strip %}
+    {% assign book_link_https_prefix = book_link | slice: 0, 8 %}
+    {% assign book_link_http_prefix = book_link | slice: 0, 7 %}
+  {% endunless %}
+  {% assign is_affiliate_link = false %}
+  {% if page.affiliate_link and book_link == page.affiliate_link %}{% assign is_affiliate_link = true %}{% endif %}
+  {% if book_link_https_prefix == "https://" or book_link_http_prefix == "http://" %}
+    <p class="reading-column purchase-link"><a href="{{ book_link | escape }}" rel="noopener noreferrer{% if is_affiliate_link %} sponsored{% endif %}">Find this book ↗</a></p>
+  {% endif %}
+  {% if is_affiliate_link %}<p class="reading-column affiliate-note">This page contains an affiliate link.</p>{% endif %}
+  {% assign related_posts = site.posts | where_exp: "item", "item.url != page.url" | sort: "date" | reverse | slice: 0, 2 %}
+  {% if related_posts.size > 0 %}
+    <aside class="related-reading reading-column" aria-labelledby="related-title">
+      <h2 id="related-title">More from the journal</h2>
+      <ul>{% for item in related_posts %}<li><a href="{{ item.url }}">{{ item.title | escape }}</a></li>{% endfor %}</ul>
+    </aside>
+  {% endif %}
 </article>

@@ -1,113 +1,155 @@
 ---
 layout: default
-description: Thoughts, stories, reflections and words collected along the way.
+description: A personal journal on life, literature, and the art of becoming.
 ---
+{% assign journal_entries = site.posts | sort: "date" | reverse %}
+{% assign featured_entry = journal_entries | where: "featured", true | first %}
+{% assign featured_entry = featured_entry | default: journal_entries.first %}
+{% assign recent_thoughts = site.thoughts | sort: "date" | reverse %}
+{% assign recent_quotes = site.quotes | sort: "date" | reverse %}
+{% assign recent_poems = site.urdu_poetry | sort: "date" | reverse %}
+{% assign recent_books = site.book_reviews | sort: "date" | reverse %}
+{% assign recent_photos = site.photos | sort: "date" | reverse %}
 
-<section class="hero container section-space" id="home" aria-labelledby="home-title">
-  <div class="hero__copy">
+<section class="home-intro container" aria-labelledby="home-title">
+  <div class="home-intro__main">
     <p class="eyebrow">A personal literary journal</p>
-    <h1 id="home-title">Still<br>Becoming</h1>
-    <p class="hero__byline">A personal literary journal by Abdul Majid.</p>
-    <p class="hero__tagline">Thoughts, stories, reflections and words collected along the way.</p>
-    <a class="button" href="#journal">Explore the journal <span aria-hidden="true">↓</span></a>
+    <h1 id="home-title">Still<br><em>Becoming</em></h1>
+    <p class="home-intro__tagline">{{ site.tagline | escape }}</p>
+    <p class="home-intro__byline">A journal by {{ site.author | escape }}</p>
+    <div class="home-intro__actions">
+      <a class="text-link" href="/journal/">Read the journal <span aria-hidden="true">↗</span></a>
+      <button class="text-button" type="button" data-random-discovery>Find a random note <span aria-hidden="true">↗</span></button>
+      <span class="visually-hidden" aria-live="polite" data-action-status></span>
+    </div>
   </div>
-  <aside class="hero__note" aria-label="About this journal">
-    <span class="hero__note-mark" aria-hidden="true">S.B.</span>
-    <p>A quiet place for writing, reading, and noticing.</p>
-    <span class="hero__note-rule" aria-hidden="true"></span>
-    <span class="meta">Words by Abdul Majid</span>
+  <aside class="home-intro__aside" aria-label="Explore the journal">
+    <span class="home-intro__index" aria-hidden="true">01 / ∞</span>
+    <p>Life, literature, learning, reflection and personal growth.</p>
+    <a href="/about/">A little about this journal <span aria-hidden="true">→</span></a>
   </aside>
 </section>
 
-<section class="featured-section section-space" id="featured-writing" aria-labelledby="featured-title">
+<section class="home-feature section-space" aria-labelledby="feature-title">
   <div class="container">
-    {% include section-heading.html id="featured-title" kicker="A place for the work" title="Featured writing" description="A featured piece will live here when the journal has original writing to share." %}
-    <article class="featured-piece">
-      <div class="featured-piece__index" aria-hidden="true">01</div>
-      <div class="featured-piece__body">
-        <p class="eyebrow">Demonstration placeholder</p>
-        <h3>Featured writing will appear here</h3>
-        <p>This space is reserved for an author-approved essay, story, or reflection. No personal writing has been supplied yet.</p>
-        <a class="text-link" href="#journal">See the journal <span aria-hidden="true">→</span></a>
-      </div>
-      <div class="featured-piece__aside" aria-hidden="true">
-        <span>STILL</span>
-        <span>BECOMING</span>
+    {% if featured_entry %}
+      <div class="section-kicker"><span>01</span><span>From the journal</span></div>
+      <article class="feature-story{% unless featured_entry.image %} feature-story--text-only{% endunless %}">
+        <div class="feature-story__copy">
+          <p class="eyebrow">A recent entry</p>
+          <h2 id="feature-title"><a href="{{ featured_entry.url }}">{{ featured_entry.title | escape }}</a></h2>
+          <p class="meta"><time datetime="{{ featured_entry.date | date_to_xmlschema }}">{{ featured_entry.date | date: "%B %-d, %Y" }}</time>{% unless featured_entry.demo %} · {{ site.author | escape }}{% endunless %}</p>
+          {% if featured_entry.demo %}<p class="demo-badge">Demonstration content · not Majid's original writing</p>{% endif %}
+          {% if featured_entry.excerpt %}<p class="feature-story__excerpt">{{ featured_entry.excerpt | markdownify | strip_html | normalize_whitespace | truncate: 250 | escape }}</p>{% endif %}
+          <a class="text-link" href="{{ featured_entry.url }}">Continue reading <span aria-hidden="true">→</span></a>
+        </div>
+        {% if featured_entry.image %}
+          <figure class="feature-story__image">
+            <a href="{{ featured_entry.url }}" tabindex="-1" aria-hidden="true">
+              <img src="{{ featured_entry.image | relative_url }}" alt="" loading="lazy">
+            </a>
+            {% if featured_entry.caption %}<figcaption>{{ featured_entry.caption | escape }}</figcaption>{% endif %}
+          </figure>
+        {% endif %}
+      </article>
+    {% endif %}
+  </div>
+</section>
+
+{% if journal_entries.size > 0 %}
+<section class="section-space container home-section" aria-labelledby="journal-title">
+  {% include section-heading.html id="journal-title" kicker="01 — Journal" title="Recent journal entries" description="Essays, experiences and observations, gathered over time." %}
+  <div class="editorial-list">
+    {% for entry in journal_entries limit: 3 %}
+      {% include content-card.html item=entry label="Journal" %}
+    {% endfor %}
+  </div>
+  <a class="text-link section-more" href="/journal/">All journal entries <span aria-hidden="true">→</span></a>
+</section>
+{% endif %}
+
+{% if recent_thoughts.size > 0 %}
+<section class="thoughts-section section-space" aria-labelledby="thoughts-title">
+  <div class="container">
+    {% include section-heading.html id="thoughts-title" kicker="02 — Reflections" title="Reflections" description="Original thoughts and reflections." %}
+    <div class="thoughts-grid">
+      {% for entry in recent_thoughts limit: 3 %}
+        {% include content-card.html item=entry label="A thought" %}
+      {% endfor %}
+    </div>
+    <a class="text-link section-more" href="/my-own-words/">More thoughts <span aria-hidden="true">→</span></a>
+  </div>
+</section>
+{% endif %}
+
+{% if recent_quotes.size > 0 %}
+<section class="quote-feature section-space" aria-labelledby="quotes-title">
+  <div class="container quote-feature__inner">
+    <div>
+      {% include section-heading.html id="quotes-title" kicker="03 — Quotations" title="Words to keep" description="Lines collected with their attribution and source." %}
+      <a class="text-link" href="/quotes/">Browse quotations <span aria-hidden="true">→</span></a>
+    </div>
+    {% assign featured_quote = recent_quotes | where: "featured", true | first %}
+    {% assign featured_quote = featured_quote | default: recent_quotes.first %}
+    <article class="quote-feature__card">
+      {% if featured_quote.demo %}<p class="demo-badge">Demonstration content · not Majid's original writing</p>{% endif %}
+      <a class="quote-feature__link" href="{{ featured_quote.url }}" aria-label="Read {{ featured_quote.title | escape }}">
+        <span class="quote-mark" aria-hidden="true">“</span>
+        <h3>{{ featured_quote.title | escape }}</h3>
+        <p lang="{{ featured_quote.lang | default: 'en' | escape }}" dir="{% if featured_quote.dir %}{{ featured_quote.dir | escape }}{% elsif featured_quote.lang == 'ur' or featured_quote.url contains '/quotes/' %}auto{% else %}ltr{% endif %}">{{ featured_quote.content | markdownify | strip_html | normalize_whitespace | truncate: 210 | escape }}</p>
+        {% if featured_quote.attribution %}<span class="meta">— {{ featured_quote.attribution | escape }}{% if featured_quote.source %}, {{ featured_quote.source | escape }}{% endif %}</span>{% endif %}
+      </a>
+      <div class="quote-feature__actions">
+        <a class="text-link" href="{{ featured_quote.url }}">Read this quotation <span aria-hidden="true">→</span></a>
+        <button class="text-button" type="button" data-copy-quote-from="{{ featured_quote.url }}">Copy quotation</button>
       </div>
     </article>
   </div>
 </section>
+{% endif %}
 
-<section class="section-space container" id="journal" aria-labelledby="journal-title">
-  {% include section-heading.html id="journal-title" kicker="From the journal" title="Recent entries" description="Demonstration previews only. Dated journal entries will appear here after they are written and published." %}
-  <div class="card-grid card-grid--two">
-    {% include preview-card.html kicker="Demonstration entry" title="Journal entry preview" description="A placeholder for a future dated entry. Replace this with Abdul Majid's own writing." %}
-    {% include preview-card.html kicker="Demonstration entry" title="Another entry preview" description="A second placeholder, included to show how recent writing may be presented." %}
-  </div>
-</section>
-
-<section class="words-section section-space" id="my-own-words" aria-labelledby="words-title">
-  <div class="container words-section__inner">
-    <div>
-      {% include section-heading.html id="words-title" kicker="Original writing" title="My Own Words" description="A dedicated home for Abdul Majid's original thoughts, short writing, and reflections." %}
+{% if recent_poems.size > 0 %}
+<section class="poetry-section section-space" aria-labelledby="poetry-title">
+  <div class="container">
+    {% include section-heading.html id="poetry-title" kicker="04 — Urdu" title="Urdu" description="Reflective Urdu prose, set in its original direction and script." %}
+    <div class="poetry-preview-grid">
+      {% for entry in recent_poems limit: 2 %}
+        {% include content-card.html item=entry label="Urdu" %}
+      {% endfor %}
     </div>
-    <div class="words-placeholder">
-      <p class="eyebrow">Demonstration placeholder</p>
-      <p class="words-placeholder__text">An author-approved excerpt will be added here.</p>
-      <p class="meta">Original work will be clearly attributed to Abdul Majid.</p>
+    <a class="text-link section-more" href="/urdu-and-poetry/">All Urdu writing <span aria-hidden="true">→</span></a>
+  </div>
+</section>
+{% endif %}
+
+{% if recent_books.size > 0 %}
+<section class="section-space container home-section" aria-labelledby="books-title">
+  {% include section-heading.html id="books-title" kicker="05 — Bookshelf" title="On the reading table" description="Books and reading notes." %}
+  <div class="book-grid">
+    {% for entry in recent_books limit: 3 %}
+      {% include content-card.html item=entry label="From the bookshelf" %}
+    {% endfor %}
+  </div>
+  <a class="text-link section-more" href="/bookshelf/">Explore the bookshelf <span aria-hidden="true">→</span></a>
+</section>
+{% endif %}
+
+{% if recent_photos.size > 0 %}
+<section class="photo-home section-space" aria-labelledby="photos-title">
+  <div class="container">
+    {% include section-heading.html id="photos-title" kicker="06 — Photography" title="A way of looking" description="Photographs and the stories around them." %}
+    <div class="photo-grid">
+      {% for entry in recent_photos limit: 3 %}
+        {% include content-card.html item=entry label="Photography" %}
+      {% endfor %}
     </div>
+    <a class="text-link section-more" href="/photography/">View the photographs <span aria-hidden="true">→</span></a>
   </div>
 </section>
+{% endif %}
 
-<section class="section-space container" id="urdu-poetry" aria-labelledby="urdu-title">
-  {% include section-heading.html id="urdu-title" kicker="اردو" title="Urdu &amp; Poetry" description="A dedicated space for Urdu writing, presented right-to-left with Nastaliq typography." %}
-  <div class="urdu-panel" lang="ur" dir="rtl">
-    <p class="eyebrow urdu-panel__label">نمونہ متن</p>
-    <p class="urdu-panel__text">یہاں اپنی اردو تحریر شامل کریں۔</p>
-    <p class="urdu-panel__note">یہ صرف ایک نمونہ ہے</p>
-  </div>
-</section>
-
-<section class="quote-section section-space" id="quotes" aria-labelledby="quotes-title">
-  <div class="container quote-section__inner">
-    {% include section-heading.html id="quotes-title" kicker="Reading notes" title="Selected quotes" description="A demonstration quotation with its source included; future quotations should be checked and attributed before publication." %}
-    <figure class="quote-card">
-      <blockquote>
-        <p>“We know what we are, but know not what we may be.”</p>
-      </blockquote>
-      <figcaption>— William Shakespeare, <cite>Hamlet</cite>, Act 4, Scene 5 <span class="quote-card__label">Demonstration quotation</span></figcaption>
-    </figure>
-  </div>
-</section>
-
-<section class="section-space container" id="bookshelf" aria-labelledby="bookshelf-title">
-  {% include section-heading.html id="bookshelf-title" kicker="On the reading table" title="Bookshelf" description="A place for reading notes, reviews, and recommendations, added as Abdul Majid shares them." %}
-  <div class="card-grid">
-    {% include preview-card.html kicker="Demonstration placeholder" title="Book notes" description="Book titles, notes, and reviews will be added by the author. No recommendations have been supplied yet." %}
-  </div>
-</section>
-
-<section class="photo-section section-space" id="photography" aria-labelledby="photography-title">
-  <div class="container photo-section__inner">
-    <div class="photo-section__copy">
-      {% include section-heading.html id="photography-title" kicker="Through the lens" title="Photography" description="A future gallery for Abdul Majid's original photographs, with captions and image credits where needed." %}
-      <p class="eyebrow">Demonstration placeholder</p>
-      <p>Original photographs will be added here. This artwork is a visual placeholder, not a photograph.</p>
-    </div>
-    <div class="photo-art" role="img" aria-label="Abstract illustration placeholder for the future photography gallery">
-      <span class="photo-art__sun" aria-hidden="true"></span>
-      <span class="photo-art__ridge photo-art__ridge--back" aria-hidden="true"></span>
-      <span class="photo-art__ridge photo-art__ridge--front" aria-hidden="true"></span>
-      <span class="photo-art__caption" aria-hidden="true">IMAGE PLACEHOLDER</span>
-    </div>
-  </div>
-</section>
-
-<section class="section-space container" id="about" aria-labelledby="about-title">
-  <div class="about-note">
-    <div>
-      {% include section-heading.html id="about-title" kicker="The author" title="About Majid" description="This journal is written and curated by Abdul Majid." %}
-    </div>
-    <p class="about-note__placeholder">A personal introduction will be added by the author. No biography or personal history has been assumed.</p>
-  </div>
+<section class="home-about section-space container" aria-labelledby="home-about-title">
+  <p class="eyebrow">A note on the journal</p>
+  <h2 id="home-about-title">Life, literature, and the art of becoming.</h2>
+  <a class="text-link" href="/about/">About {{ site.author | escape }} and the journal <span aria-hidden="true">→</span></a>
 </section>

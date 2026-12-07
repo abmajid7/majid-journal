@@ -1,12 +1,12 @@
 # Still Becoming
 
-A personal literary journal by Abdul Majid.
+A personal literary journal by Majid.
 
 > Thoughts, stories, reflections and words collected along the way.
 
-This site is built with Jekyll and is intended for GitHub Pages. Its content and
-design will be developed in stages; personal details and writing will only be
-added when provided by the author.
+This site is built with Jekyll and is intended for GitHub Pages. Its visual
+identity and collection layouts are designed to present author-provided writing
+without requiring starter or placeholder content.
 
 ## Local development
 
@@ -31,15 +31,21 @@ _thoughts/            Original thoughts and short writing
 _quotes/               Attributed quotations and sources
 _urdu_poetry/          Urdu poetry and writing
 _book_reviews/         Book reviews and reading notes
+_photos/               CMS-managed photography and captions
 admin/                 Decap CMS dashboard and collection configuration
 assets/
   css/main.css        Design tokens and reusable editorial styles
-  images/             Original images
-  js/                 Vanilla JavaScript
+  images/             Image assets
+  js/                 Search and sharing scripts
 pages/                Standalone site pages
 Gemfile               Local GitHub Pages-compatible dependencies
 index.md              Site homepage
+search.json           Generated collection search index
 ```
+
+Entries with `demo: true` are visibly marked as demonstration content. Remove
+those entries in Decap CMS or delete their specific collection files before
+launching; do not remove entries without the demonstration flag.
 
 The design system is in `assets/css/main.css`. Its CSS custom properties define
 the palette, type scale, spacing, borders and content widths; reusable classes
@@ -52,5 +58,14 @@ configured in GitHub Pages.
 
 Use the authenticated Decap Turbo dashboard at
 `https://journal.abdulmajid.me/admin/` to create and publish entries. The
-section pages list new entries automatically from `_posts/` and the four
+section pages list new entries automatically from `_posts/` and the five
 collection directories; do not edit those pages to list individual entries.
+
+Social links are managed from **Settings → Social Media** in Decap CMS. Only
+profile links entered there are shown on the About page and in the site footer;
+the initial list is empty. The optional About-page portrait is managed under
+**Settings → About page**. Image descriptions and captions can be added to
+appropriate collection entries in the CMS.
+
+The public build excludes the master plan, README, local temporary directories,
+credential-named files and environment files. Never add secrets to the site.

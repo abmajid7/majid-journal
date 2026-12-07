@@ -1,0 +1,32 @@
+---
+layout: null
+permalink: /search.json
+---
+{% assign documents = site.posts | concat: site.thoughts | concat: site.quotes | concat: site.urdu_poetry | concat: site.book_reviews | concat: site.photos | sort: "date" | reverse %}
+[
+{% for item in documents %}
+  {% assign content_type = "Journal" %}
+  {% if item.url contains "/my-own-words/" %}{% assign content_type = "Reflections" %}
+  {% elsif item.url contains "/quotes/" %}{% assign content_type = "Quotations" %}
+  {% elsif item.url contains "/urdu-and-poetry/" %}{% assign content_type = "Urdu" %}
+  {% elsif item.url contains "/bookshelf/" %}{% assign content_type = "Bookshelf" %}
+  {% elsif item.url contains "/photography/" %}{% assign content_type = "Photography" %}{% endif %}
+  {% assign item_lang = item.lang | default: "en" %}
+  {% assign item_dir = "ltr" %}
+  {% if item.dir %}{% assign item_dir = item.dir %}
+  {% elsif item.lang == "ur" %}{% assign item_dir = "rtl" %}
+  {% elsif item.url contains "/quotes/" %}{% assign item_dir = "auto" %}{% endif %}
+  {% capture searchable_content %}{{ item.content }} {{ item.caption }} {{ item.location }} {{ item.introduction }} {{ item.book_title }} {{ item.book_author }} {{ item.attribution }} {{ item.source }} {{ item.translation }}{% endcapture %}
+  {
+    "title": {{ item.title | default: item.book_title | default: item.caption | default: "Untitled" | jsonify }},
+    "url": {{ item.url | relative_url | jsonify }},
+    "type": {{ content_type | jsonify }},
+    "lang": {{ item_lang | jsonify }},
+    "dir": {{ item_dir | jsonify }},
+    "demo": {{ item.demo | default: false | jsonify }},
+    "date": {{ item.date | date: "%Y-%m-%d" | jsonify }},
+    "content": {{ searchable_content | markdownify | strip_html | normalize_whitespace | jsonify }},
+    "categories": {{ item.categories | default: empty | jsonify }}
+  }{% unless forloop.last %},{% endunless %}
+{% endfor %}
+]

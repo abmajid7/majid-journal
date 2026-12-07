@@ -7,6 +7,31 @@ media_folder: assets/images
 public_folder: /assets/images
 
 collections:
+  - name: settings
+    label: Settings
+    files:
+      - name: social
+        label: Social Media
+        file: _data/social.yml
+        fields:
+          - label: Profiles
+            name: links
+            widget: list
+            summary: "{{fields.platform}} {{fields.custom_label}}"
+            fields:
+              - label: Platform
+                name: platform
+                widget: select
+                options: ["Instagram", "Facebook", "YouTube", "X", "LinkedIn", "GitHub", "Other"]
+              - { label: Custom name (for Other), name: custom_label, widget: string, required: false }
+              - { label: Profile URL, name: url, widget: string }
+      - name: about
+        label: About page
+        file: _data/about.yml
+        fields:
+          - { label: Majid's photograph, name: portrait, widget: image, required: false }
+          - { label: Photograph description, name: portrait_alt, widget: string, required: false }
+
   - name: journal
     label: Journal
     folder: _posts
@@ -15,21 +40,34 @@ collections:
     fields:
       - { label: Layout, name: layout, widget: hidden, default: entry }
       - { label: Title, name: title, widget: string }
+      - { label: Subtitle, name: subtitle, widget: string, required: false }
       - { label: Date, name: date, widget: datetime, format: "YYYY-MM-DD HH:mm:ss Z", date_format: "YYYY-MM-DD", time_format: "HH:mm" }
-      - { label: Author, name: author, widget: hidden, default: Abdul Majid }
+      - { label: Author, name: author, widget: hidden, default: Majid }
+      - { label: Language, name: lang, widget: select, options: ["en", "ur"], default: en, required: false }
+      - { label: Demonstration content, name: demo, widget: boolean, default: false, required: false }
+      - { label: Featured, name: featured, widget: boolean, default: false, required: false }
+      - { label: Image, name: image, widget: image, required: false }
+      - { label: Image description, name: image_alt, widget: string, required: false }
+      - { label: Image caption, name: caption, widget: string, required: false }
       - { label: Categories, name: categories, widget: list, required: false }
       - { label: Body, name: body, widget: markdown }
 
   - name: thoughts
-    label: My Own Words
+    label: Reflections
     folder: _thoughts
     create: true
     slug: "{{slug}}"
     fields:
       - { label: Layout, name: layout, widget: hidden, default: entry }
-      - { label: Title, name: title, widget: string }
+      - { label: Title, name: title, widget: string, required: false }
       - { label: Date, name: date, widget: datetime, format: "YYYY-MM-DD HH:mm:ss Z", date_format: "YYYY-MM-DD", time_format: "HH:mm" }
-      - { label: Author, name: author, widget: hidden, default: Abdul Majid }
+      - { label: Author, name: author, widget: hidden, default: Majid }
+      - { label: Language, name: lang, widget: select, options: ["en", "ur"], default: en, required: false }
+      - { label: Demonstration content, name: demo, widget: boolean, default: false, required: false }
+      - { label: Featured, name: featured, widget: boolean, default: false, required: false }
+      - { label: Image, name: image, widget: image, required: false }
+      - { label: Image description, name: image_alt, widget: string, required: false }
+      - { label: Image caption, name: caption, widget: string, required: false }
       - { label: Categories, name: categories, widget: list, required: false }
       - { label: Body, name: body, widget: markdown }
 
@@ -44,35 +82,76 @@ collections:
       - { label: Date Added, name: date, widget: datetime, format: "YYYY-MM-DD HH:mm:ss Z", date_format: "YYYY-MM-DD", time_format: "HH:mm" }
       - { label: Attribution, name: attribution, widget: string }
       - { label: Source, name: source, widget: string, required: false }
+      - { label: Language, name: lang, widget: select, options: ["en", "ur"], default: en, required: false }
+      - { label: Demonstration content, name: demo, widget: boolean, default: false, required: false }
+      - { label: Featured, name: featured, widget: boolean, default: false, required: false }
+      - { label: Image, name: image, widget: image, required: false }
+      - { label: Image description, name: image_alt, widget: string, required: false }
+      - { label: Image caption, name: caption, widget: string, required: false }
       - { label: Categories, name: categories, widget: list, required: false }
       - { label: Quotation and notes, name: body, widget: markdown }
 
   - name: urdu_poetry
-    label: Urdu Poetry
+    label: Urdu
     folder: _urdu_poetry
     create: true
     slug: "{{slug}}"
     fields:
       - { label: Layout, name: layout, widget: hidden, default: entry }
-      - { label: Title, name: title, widget: string }
+      - { label: Title, name: title, widget: string, required: false }
       - { label: Date, name: date, widget: datetime, format: "YYYY-MM-DD HH:mm:ss Z", date_format: "YYYY-MM-DD", time_format: "HH:mm" }
       - { label: Language, name: lang, widget: hidden, default: ur }
       - { label: Direction, name: dir, widget: hidden, default: rtl }
       - { label: Poet or attribution, name: poet, widget: string, required: false }
+      - { label: English translation or note, name: translation, widget: text, required: false }
+      - { label: Demonstration content, name: demo, widget: boolean, default: false, required: false }
+      - { label: Featured, name: featured, widget: boolean, default: false, required: false }
+      - { label: Image, name: image, widget: image, required: false }
+      - { label: Image description, name: image_alt, widget: string, required: false }
+      - { label: Image caption, name: caption, widget: string, required: false }
       - { label: Categories, name: categories, widget: list, required: false }
       - { label: Urdu text, name: body, widget: markdown }
 
   - name: book_reviews
-    label: Book Reviews
+    label: Bookshelf
     folder: _book_reviews
     create: true
     slug: "{{slug}}"
     fields:
       - { label: Layout, name: layout, widget: hidden, default: entry }
-      - { label: Review title, name: title, widget: string }
+      - { label: Review or note title, name: title, widget: string, required: false }
       - { label: Date, name: date, widget: datetime, format: "YYYY-MM-DD HH:mm:ss Z", date_format: "YYYY-MM-DD", time_format: "HH:mm" }
       - { label: Book title, name: book_title, widget: string }
       - { label: Book author, name: book_author, widget: string, required: false }
-      - { label: Reviewer, name: reviewer, widget: hidden, default: Abdul Majid }
+      - { label: Genre, name: genre, widget: string, required: false }
+      - { label: Introduction, name: introduction, widget: text, required: false }
+      - { label: Reading status, name: reading_status, widget: select, options: ["Reading", "Read", "To read"], required: false }
+      - { label: Rating, name: rating, widget: number, min: 1, max: 5, required: false }
+      - { label: Book cover, name: image, widget: image, required: false }
+      - { label: Image description, name: image_alt, widget: string, required: false }
+      - { label: Image caption, name: caption, widget: string, required: false }
+      - { label: Purchase link, name: purchase_link, widget: string, required: false }
+      - { label: Affiliate link, name: affiliate_link, widget: string, required: false }
+      - { label: Demonstration content, name: demo, widget: boolean, default: false, required: false }
+      - { label: Featured, name: featured, widget: boolean, default: false, required: false }
+      - { label: Reviewer, name: reviewer, widget: hidden, default: Majid }
       - { label: Categories, name: categories, widget: list, required: false }
-      - { label: Review, name: body, widget: markdown }
+      - { label: Review or notes, name: body, widget: markdown, required: false }
+
+  - name: photos
+    label: Photography
+    folder: _photos
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: Layout, name: layout, widget: hidden, default: entry }
+      - { label: Title, name: title, widget: string, required: false }
+      - { label: Date, name: date, widget: datetime, format: "YYYY-MM-DD HH:mm:ss Z", date_format: "YYYY-MM-DD", time_format: "HH:mm" }
+      - { label: Photograph, name: image, widget: image, required: false }
+      - { label: Image description, name: image_alt, widget: string, required: false }
+      - { label: Caption, name: caption, widget: string, required: false }
+      - { label: Location, name: location, widget: string, required: false }
+      - { label: Demonstration content, name: demo, widget: boolean, default: false, required: false }
+      - { label: Featured, name: featured, widget: boolean, default: false, required: false }
+      - { label: Categories, name: categories, widget: list, required: false }
+      - { label: Story or notes, name: body, widget: markdown, required: false }

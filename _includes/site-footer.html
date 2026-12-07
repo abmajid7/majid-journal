@@ -1,6 +1,14 @@
 <footer class="site-footer">
-  <div class="container site-footer__inner">
-    <p class="site-footer__title">{{ site.title }}</p>
-    <p class="site-footer__byline">A personal literary journal by <span class="signature">{{ site.author }}</span>.</p>
+  <div class="container site-footer__top">
+    <div>
+      <p class="site-footer__title">{{ site.title }}</p>
+      <p class="site-footer__tagline">{{ site.tagline | escape }}</p>
+    </div>
+    {% include social-links.html %}
+    <a class="back-to-top" href="#main-content">Back to the beginning ↑</a>
+  </div>
+  <div class="container site-footer__bottom">
+    <span>Words and notes by {{ site.author | escape }}</span>
+    <span>© {{ site.time | date: "%Y" }} {{ site.author | escape }}</span>
   </div>
 </footer>
