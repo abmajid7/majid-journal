@@ -63,9 +63,12 @@ collection directories; do not edit those pages to list individual entries.
 
 Social links are managed from **Settings → Social Media** in Decap CMS. Only
 profile links entered there are shown on the About page and in the site footer;
-the initial list is empty. The optional About-page portrait is managed under
-**Settings → About page**. Image descriptions and captions can be added to
-appropriate collection entries in the CMS.
+the profile list is managed separately from the About page. The About page
+heading, subtitle, introduction, biography, main body, signature and optional
+portrait are managed under **Settings → About page**. Its biography starts
+empty because no author-approved biography is currently part of that page.
+Image descriptions and captions can be added to appropriate collection entries
+in the CMS.
 
 The public build excludes the master plan, README, local temporary directories,
 credential-named files and environment files. Never add secrets to the site.

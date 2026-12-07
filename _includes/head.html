@@ -1,11 +1,17 @@
 <head>
+  {% assign meta_title = page.title | default: site.title %}
+  {% assign about_heading = site.data.about.heading | default: "" %}
+  {% if page.url == "/about/" and about_heading != empty %}{% assign meta_title = about_heading %}{% endif %}
+  {% assign meta_description = page.description | default: site.description %}
+  {% assign about_description = site.data.about.description | default: "" %}
+  {% if page.url == "/about/" and about_description != empty %}{% assign meta_description = about_description %}{% endif %}
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="{{ page.description | default: site.description | escape }}">
-  <title>{%- if page.title and page.title != site.title -%}{{ page.title | escape }} · {{ site.title | escape }}{%- else -%}{{ page.title | default: site.title | escape }}{%- endif -%}</title>
+  <meta name="description" content="{{ meta_description | escape }}">
+  <title>{%- if meta_title != site.title -%}{{ meta_title | escape }} · {{ site.title | escape }}{%- else -%}{{ meta_title | escape }}{%- endif -%}</title>
   <link rel="canonical" href="{{ site.url }}{{ page.url | replace: 'index.html', '' }}">
-  <meta property="og:title" content="{{ page.title | default: site.title | escape }}">
-  <meta property="og:description" content="{{ page.description | default: site.description | escape }}">
+  <meta property="og:title" content="{{ meta_title | escape }}">
+  <meta property="og:description" content="{{ meta_description | escape }}">
   <meta property="og:url" content="{{ site.url }}{{ page.url | replace: 'index.html', '' }}">
   <meta property="og:type" content="website">
   {% if page.image %}<meta property="og:image" content="{{ page.image | absolute_url }}">{% endif %}

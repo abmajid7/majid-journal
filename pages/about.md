@@ -4,23 +4,32 @@ title: About
 permalink: /about/
 description: About Majid and the Still Becoming journal.
 ---
+{% assign about_eyebrow = site.data.about.eyebrow | default: "" %}
+{% assign about_heading = site.data.about.heading | default: site.title %}
+{% assign about_subtitle = site.data.about.subtitle | default: "" %}
+{% assign about_introduction = site.data.about.introduction | default: "" %}
+{% assign about_biography = site.data.about.biography | default: "" %}
+{% assign about_body = site.data.about.body | default: "" %}
+{% assign about_signature = site.data.about.signature | default: "" %}
+{% assign about_portrait = site.data.about.portrait | default: "" %}
 
 <section class="section-space container" aria-labelledby="page-title">
   <header class="article-header reading-column">
-    <p class="eyebrow">The journal</p>
-    <h1 class="article-title" id="page-title">Still Becoming</h1>
-    <p class="article-subtitle">{{ site.tagline | escape }}</p>
+    {% if about_eyebrow != empty %}<p class="eyebrow">{{ about_eyebrow | escape }}</p>{% endif %}
+    <h1 class="article-title" id="page-title">{{ about_heading | escape }}</h1>
+    {% if about_subtitle != empty %}<p class="article-subtitle">{{ about_subtitle | escape }}</p>{% endif %}
   </header>
-  <div class="about-page-layout{% if site.data.about.portrait %} about-page-layout--portrait{% endif %}">
+  <div class="about-page-layout{% if about_portrait != empty %} about-page-layout--portrait{% endif %}">
     <div class="about-page">
-      <p>Still Becoming is a personal literary journal for thoughts, experiences, observations, literature, Urdu writing, books and photography.</p>
-      <p>Its philosophy is to make room for life, literature, learning, reflection and personal growth. As the journal puts it: <q>Not a finished story—just a quiet desk for the thoughts, books, verses, and frames collected along the way.</q></p>
-      <p class="about-page__signature">— {{ site.author | escape }}</p>
+      {% if about_introduction != empty %}<p>{{ about_introduction | escape }}</p>{% endif %}
+      {% if about_biography != empty %}<div class="about-page__biography">{{ about_biography | markdownify }}</div>{% endif %}
+      {% if about_body != empty %}<div class="about-page__body">{{ about_body | markdownify }}</div>{% endif %}
+      {% if about_signature != empty %}<p class="about-page__signature">— {{ about_signature | escape }}</p>{% endif %}
       {% include social-links.html %}
     </div>
-    {% if site.data.about.portrait %}
+    {% if about_portrait != empty %}
       <figure class="about-page__portrait">
-        <img src="{{ site.data.about.portrait | relative_url }}" alt="{{ site.data.about.portrait_alt | default: 'Portrait of Majid' | escape }}" loading="lazy">
+        <img src="{{ about_portrait | relative_url }}" alt="{{ site.data.about.portrait_alt | default: 'Portrait of Majid' | escape }}" loading="lazy">
       </figure>
     {% endif %}
   </div>
