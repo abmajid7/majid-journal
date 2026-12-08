@@ -5,7 +5,7 @@ date: 2026-12-08 21:58:00 +05:30
 lang: ur
 dir: rtl
 demo: false
-image: /assets/images/406499eb-27e5-44fa-b5ff-168478cbdbf5.jpeg
+image: /assets/images/img_9034.jpeg
 categories:
   - Demonstration
   - Urdu
