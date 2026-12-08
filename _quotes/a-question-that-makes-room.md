@@ -1,10 +1,15 @@
 ---
 layout: entry
-title: A Question That Makes Room
-date: 2026-12-07 04:10:00 +00:00
-attribution: "Original demonstration text — not a historical quotation"
-categories: [Demonstration, Attention]
-demo: true
+title: Refined by Hardship
+date: 2026-12-08 18:20:00 +05:30
+attribution: Jalal al-Din Rumi
+source: ""
+lang: en
+demo: false
+featured: true
+categories:
+  - Philosophy
+  - Perseverance
+  - Personal Growth
 ---
-
-> The best question does not hurry the answer; it makes room for one.
+If you are irritated by every rub, how will your mirror be polished?
