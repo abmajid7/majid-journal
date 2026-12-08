@@ -16,10 +16,11 @@
   <meta property="og:type" content="website">
   {% if page.image %}<meta property="og:image" content="{{ page.image | absolute_url }}">{% endif %}
   <meta name="twitter:card" content="{% if page.image %}summary_large_image{% else %}summary{% endif %}">
-  <meta name="theme-color" content="#f6f3eb">
+  <meta name="theme-color" content="#F4F4EF" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#14182B" media="(prefers-color-scheme: dark)">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400;1,6..72,500&family=Noto+Nastaliq+Urdu:wght@400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/main.css">
   <script src="/assets/js/site.js" defer></script>
   {% if page.url == "/search/" %}<script src="/assets/js/search.js" defer></script>{% endif %}

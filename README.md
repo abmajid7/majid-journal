@@ -69,5 +69,10 @@ empty because no author-approved biography is currently part of that page.
 Image descriptions and captions can be added to appropriate collection entries
 in the CMS.
 
+The homepage verse is managed from **Settings → Homepage**. You can
+show or hide the poetry panel, edit its Urdu lines, translation and attribution,
+and optionally add a source. When the panel is hidden or its Urdu text is empty,
+the hero expands into a single-column layout.
+
 The public build excludes the master plan, README, local temporary directories,
 credential-named files and environment files. Never add secrets to the site.

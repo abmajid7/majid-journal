@@ -2,66 +2,76 @@
 layout: default
 description: A personal journal on life, literature, and the art of becoming.
 ---
-{% assign journal_entries = site.posts | sort: "date" | reverse %}
+{% assign journal_entries = site.posts | where_exp: "item", "item.demo != true" | sort: "date" | reverse %}
 {% assign featured_entry = journal_entries | where: "featured", true | first %}
 {% assign featured_entry = featured_entry | default: journal_entries.first %}
+{% assign other_journal_count = journal_entries.size | minus: 1 %}
 {% assign recent_thoughts = site.thoughts | sort: "date" | reverse %}
-{% assign recent_quotes = site.quotes | sort: "date" | reverse %}
-{% assign recent_poems = site.urdu_poetry | sort: "date" | reverse %}
-{% assign recent_books = site.book_reviews | sort: "date" | reverse %}
-{% assign recent_photos = site.photos | sort: "date" | reverse %}
+{% assign genuine_quotes = site.quotes | where_exp: "item", "item.demo != true" | sort: "date" | reverse %}
+{% assign featured_quote = genuine_quotes | where: "featured", true | first %}
+{% assign featured_quote = featured_quote | default: genuine_quotes.first %}
+{% assign genuine_books = site.book_reviews | where_exp: "item", "item.demo != true" | sort: "date" | reverse %}
+{% assign genuine_photos = site.photos | where_exp: "item", "item.demo != true" | where_exp: "item", "item.image != nil" | sort: "date" | reverse %}
+{% assign homepage_settings = site.data.homepage %}
+{% assign featured_poetry = homepage_settings.urdu_poetry | default: "" | strip %}
+{% assign show_featured_poetry = false %}
+{% if homepage_settings.show_featured_poetry and featured_poetry != empty %}{% assign show_featured_poetry = true %}{% endif %}
 
-<section class="home-intro container" aria-labelledby="home-title">
-  <div class="home-intro__main">
-    <p class="eyebrow">A personal literary journal</p>
-    <h1 id="home-title">Still<br><em>Becoming</em></h1>
-    <p class="home-intro__tagline">{{ site.tagline | escape }}</p>
-    <p class="home-intro__byline">A journal by {{ site.author | escape }}</p>
-    <div class="home-intro__actions">
-      <a class="text-link" href="/journal/">Read the journal <span aria-hidden="true">↗</span></a>
-      <button class="text-button" type="button" data-random-discovery>Find a random note <span aria-hidden="true">↗</span></button>
-      <span class="visually-hidden" aria-live="polite" data-action-status></span>
+<section class="home-hero" aria-labelledby="home-title">
+  <div class="container home-hero__inner{% unless show_featured_poetry %} home-hero__inner--poetry-hidden{% endunless %}">
+    <div class="home-hero__copy">
+      <p class="eyebrow">A personal literary journal</p>
+      <h1 id="home-title">On life, literature and the art of <em>becoming.</em></h1>
+      <div class="home-hero__actions">
+        <a class="button button--light" href="/journal/">Read the journal <span aria-hidden="true">→</span></a>
+        <button class="home-hero__random" type="button" data-random-discovery>Find a random note <span aria-hidden="true">→</span></button>
+        <span class="visually-hidden" aria-live="polite" data-action-status></span>
+      </div>
     </div>
-  </div>
-  <aside class="home-intro__aside" aria-label="Explore the journal">
-    <span class="home-intro__index" aria-hidden="true">01 / ∞</span>
-    <p>Life, literature, learning, reflection and personal growth.</p>
-    <a href="/about/">A little about this journal <span aria-hidden="true">→</span></a>
-  </aside>
-</section>
-
-<section class="home-feature section-space" aria-labelledby="feature-title">
-  <div class="container">
-    {% if featured_entry %}
-      <div class="section-kicker"><span>01</span><span>From the journal</span></div>
-      <article class="feature-story{% unless featured_entry.image %} feature-story--text-only{% endunless %}">
-        <div class="feature-story__copy">
-          <p class="eyebrow">A recent entry</p>
-          <h2 id="feature-title"><a href="{{ featured_entry.url }}">{{ featured_entry.title | escape }}</a></h2>
-          <p class="meta"><time datetime="{{ featured_entry.date | date_to_xmlschema }}">{{ featured_entry.date | date: "%B %-d, %Y" }}</time>{% unless featured_entry.demo %} · {{ site.author | escape }}{% endunless %}</p>
-          {% if featured_entry.excerpt %}<p class="feature-story__excerpt">{{ featured_entry.excerpt | markdownify | strip_html | normalize_whitespace | truncate: 250 | escape }}</p>{% endif %}
-          <a class="text-link" href="{{ featured_entry.url }}">Continue reading <span aria-hidden="true">→</span></a>
-        </div>
-        {% if featured_entry.image %}
-          <figure class="feature-story__image">
-            <a href="{{ featured_entry.url }}" tabindex="-1" aria-hidden="true">
-              <img src="{{ featured_entry.image | relative_url }}" alt="" loading="lazy">
-            </a>
-            {% if featured_entry.caption %}<figcaption>{{ featured_entry.caption | escape }}</figcaption>{% endif %}
-          </figure>
-        {% endif %}
-      </article>
+    {% if show_featured_poetry %}
+      <aside class="manuscript-panel" aria-label="Urdu poetry">
+        <p class="manuscript-panel__label">A verse to begin</p>
+        <p class="manuscript-panel__verse" lang="ur" dir="rtl">{{ featured_poetry | escape }}</p>
+        {% assign featured_translation = homepage_settings.english_translation | default: "" | strip %}
+        {% if featured_translation != empty %}<p class="manuscript-panel__translation" lang="en" dir="ltr">“{{ featured_translation | escape }}”</p>{% endif %}
+        {% assign featured_poet = homepage_settings.poet | default: "" | strip %}
+        {% if featured_poet != empty %}<p class="manuscript-panel__attribution">— {{ featured_poet | escape }}</p>{% endif %}
+        {% assign featured_source = homepage_settings.source | default: "" | strip %}
+        {% if featured_source != empty %}<p class="manuscript-panel__source">Source: {{ featured_source | escape }}</p>{% endif %}
+      </aside>
     {% endif %}
   </div>
 </section>
 
-{% if journal_entries.size > 0 %}
-<section class="section-space container home-section" aria-labelledby="journal-title">
-  {% include section-heading.html id="journal-title" kicker="01 — Journal" title="Recent journal entries" description="Essays, experiences and observations, gathered over time." %}
-  <div class="editorial-list">
-    {% for entry in journal_entries limit: 3 %}
-      {% include content-card.html item=entry label="Journal" %}
-    {% endfor %}
+{% if featured_entry %}
+<section class="home-latest section-space container" aria-labelledby="latest-title">
+  <header class="section-heading">
+    <p class="eyebrow">From the journal</p>
+    <h2 id="latest-title">Latest writings</h2>
+  </header>
+  <div class="home-latest__layout{% unless other_journal_count > 0 %} home-latest__layout--single{% endunless %}">
+    <article class="latest-story">
+      <p class="latest-story__label">{% if featured_entry.featured %}Featured essay{% else %}Latest essay{% endif %}</p>
+      <h3><a href="{{ featured_entry.url }}">{{ featured_entry.title | escape }}</a></h3>
+      <p class="meta"><time datetime="{{ featured_entry.date | date_to_xmlschema }}">{{ featured_entry.date | date: "%B %-d, %Y" }}</time></p>
+      {% if featured_entry.excerpt %}<p class="latest-story__excerpt">{{ featured_entry.excerpt | markdownify | strip_html | normalize_whitespace | truncate: 340 | escape }}</p>{% endif %}
+      <a class="text-link" href="{{ featured_entry.url }}">Continue reading <span aria-hidden="true">→</span></a>
+    </article>
+    {% if other_journal_count > 0 %}
+      <div class="latest-list" aria-label="More recent writings">
+        {% assign other_journal_shown = 0 %}
+        {% for entry in journal_entries %}
+          {% unless entry.url == featured_entry.url %}
+            <article class="latest-list__item">
+              <p class="meta"><time datetime="{{ entry.date | date_to_xmlschema }}">{{ entry.date | date: "%B %-d, %Y" }}</time></p>
+              <h3><a href="{{ entry.url }}">{{ entry.title | escape }}</a></h3>
+            </article>
+            {% assign other_journal_shown = other_journal_shown | plus: 1 %}
+            {% if other_journal_shown == 3 %}{% break %}{% endif %}
+          {% endunless %}
+        {% endfor %}
+      </div>
+    {% endif %}
   </div>
   <a class="text-link section-more" href="/journal/">All journal entries <span aria-hidden="true">→</span></a>
 </section>
@@ -70,86 +80,75 @@ description: A personal journal on life, literature, and the art of becoming.
 {% if recent_thoughts.size > 0 %}
 <section class="thoughts-section section-space" aria-labelledby="thoughts-title">
   <div class="container">
-    {% include section-heading.html id="thoughts-title" kicker="02 — Reflections" title="Reflections" description="Original thoughts and reflections." %}
+    {% include section-heading.html id="thoughts-title" kicker="Reflections" title="Reflections" description="Original thoughts and reflections." %}
     <div class="thoughts-grid">
       {% for entry in recent_thoughts limit: 3 %}
-        {% include content-card.html item=entry label="A thought" %}
+        {% include content-card.html item=entry %}
       {% endfor %}
     </div>
-    <a class="text-link section-more" href="/my-own-words/">More thoughts <span aria-hidden="true">→</span></a>
+    <a class="text-link section-more" href="/my-own-words/">More reflections <span aria-hidden="true">→</span></a>
   </div>
 </section>
 {% endif %}
 
-{% if recent_quotes.size > 0 %}
-<section class="quote-feature section-space" aria-labelledby="quotes-title">
-  <div class="container quote-feature__inner">
-    <div>
-      {% include section-heading.html id="quotes-title" kicker="03 — Quotations" title="Words to keep" description="Lines collected with their attribution and source." %}
-      <a class="text-link" href="/quotes/">Browse quotations <span aria-hidden="true">→</span></a>
+{% if featured_quote %}
+<section class="home-quotation section-space" aria-labelledby="quotation-title">
+  <div class="container home-quotation__inner">
+    <p class="eyebrow" id="quotation-title">A line to keep</p>
+    <div class="home-quotation__rule" aria-hidden="true"></div>
+    <blockquote class="home-quotation__text" lang="{{ featured_quote.lang | default: 'en' | escape }}" dir="{% if featured_quote.dir %}{{ featured_quote.dir | escape }}{% elsif featured_quote.lang == 'ur' %}rtl{% else %}ltr{% endif %}">{{ featured_quote.content | markdownify }}</blockquote>
+    {% if featured_quote.attribution %}<p class="home-quotation__attribution">— {{ featured_quote.attribution | strip | escape }}{% if featured_quote.source %}, {{ featured_quote.source | escape }}{% endif %}</p>{% endif %}
+    <div class="home-quotation__rule" aria-hidden="true"></div>
+    <div class="home-quotation__actions">
+      <a class="text-link" href="/quotes/">All quotations <span aria-hidden="true">→</span></a>
+      <button class="text-button" type="button" data-copy-quote-from="{{ featured_quote.url }}">Copy quotation</button>
+      <span class="visually-hidden" aria-live="polite" data-action-status></span>
     </div>
-    {% assign featured_quote = recent_quotes | where: "featured", true | first %}
-    {% assign featured_quote = featured_quote | default: recent_quotes.first %}
-    <article class="quote-feature__card">
-      <a class="quote-feature__link" href="{{ featured_quote.url }}" aria-label="Read {{ featured_quote.title | escape }}">
-        <span class="quote-mark" aria-hidden="true">“</span>
-        <h3>{{ featured_quote.title | escape }}</h3>
-        <p lang="{{ featured_quote.lang | default: 'en' | escape }}" dir="{% if featured_quote.dir %}{{ featured_quote.dir | escape }}{% elsif featured_quote.lang == 'ur' or featured_quote.url contains '/quotes/' %}auto{% else %}ltr{% endif %}">{{ featured_quote.content | markdownify | strip_html | normalize_whitespace | truncate: 210 | escape }}</p>
-        {% unless featured_quote.demo and featured_quote.attribution contains "Original demonstration text" %}
-          {% if featured_quote.attribution %}<span class="meta">— {{ featured_quote.attribution | escape }}{% if featured_quote.source %}, {{ featured_quote.source | escape }}{% endif %}</span>{% endif %}
-        {% endunless %}
-      </a>
-      <div class="quote-feature__actions">
-        <a class="text-link" href="{{ featured_quote.url }}">Read this quotation <span aria-hidden="true">→</span></a>
-        <button class="text-button" type="button" data-copy-quote-from="{{ featured_quote.url }}">Copy quotation</button>
-      </div>
-    </article>
   </div>
 </section>
 {% endif %}
 
-{% if recent_poems.size > 0 %}
-<section class="poetry-section section-space" aria-labelledby="poetry-title">
-  <div class="container">
-    {% include section-heading.html id="poetry-title" kicker="04 — Urdu" title="Urdu" description="Reflective Urdu prose, set in its original direction and script." %}
-    <div class="poetry-preview-grid">
-      {% for entry in recent_poems limit: 2 %}
-        {% include content-card.html item=entry label="Urdu" %}
-      {% endfor %}
-    </div>
-    <a class="text-link section-more" href="/urdu-and-poetry/">All Urdu writing <span aria-hidden="true">→</span></a>
-  </div>
-</section>
-{% endif %}
-
-{% if recent_books.size > 0 %}
-<section class="section-space container home-section" aria-labelledby="books-title">
-  {% include section-heading.html id="books-title" kicker="05 — Bookshelf" title="On the reading table" description="Books and reading notes." %}
+{% if genuine_books.size > 0 %}
+<section class="home-books section-space container" aria-labelledby="books-title">
+  <header class="section-heading">
+    <p class="eyebrow">On the reading table</p>
+    <h2 id="books-title">Bookshelf</h2>
+  </header>
   <div class="book-grid">
-    {% for entry in recent_books limit: 3 %}
-      {% include content-card.html item=entry label="From the bookshelf" %}
+    {% for entry in genuine_books limit: 3 %}
+      {% include content-card.html item=entry %}
     {% endfor %}
   </div>
   <a class="text-link section-more" href="/bookshelf/">Explore the bookshelf <span aria-hidden="true">→</span></a>
 </section>
 {% endif %}
 
-{% if recent_photos.size > 0 %}
-<section class="photo-home section-space" aria-labelledby="photos-title">
+{% if genuine_photos.size > 0 %}
+<section class="home-photography section-space" aria-labelledby="photography-title">
   <div class="container">
-    {% include section-heading.html id="photos-title" kicker="06 — Photography" title="A way of looking" description="Photographs and the stories around them." %}
-    <div class="photo-grid">
-      {% for entry in recent_photos limit: 3 %}
-        {% include content-card.html item=entry label="Photography" %}
-      {% endfor %}
+    <header class="section-heading">
+      <p class="eyebrow">Through the lens</p>
+      <h2 id="photography-title">Photography</h2>
+    </header>
+    {% assign wide_photo = genuine_photos.first %}
+    {% assign second_photo = genuine_photos[1] %}
+    <div class="home-photography__grid">
+      <figure class="home-photography__item home-photography__item--wide">
+        <a href="{{ wide_photo.url }}">
+          <img src="{{ wide_photo.image | relative_url }}" alt="{{ wide_photo.image_alt | default: wide_photo.caption | default: wide_photo.title | escape }}" loading="lazy">
+        </a>
+        {% if wide_photo.caption %}<figcaption>{{ wide_photo.caption | escape }}</figcaption>{% endif %}
+      </figure>
+      {% if second_photo %}
+        <figure class="home-photography__item home-photography__item--narrow">
+          <a href="{{ second_photo.url }}">
+            <img src="{{ second_photo.image | relative_url }}" alt="{{ second_photo.image_alt | default: second_photo.caption | default: second_photo.title | escape }}" loading="lazy">
+          </a>
+          {% if second_photo.caption %}<figcaption>{{ second_photo.caption | escape }}</figcaption>{% endif %}
+        </figure>
+      {% endif %}
     </div>
     <a class="text-link section-more" href="/photography/">View the photographs <span aria-hidden="true">→</span></a>
   </div>
 </section>
 {% endif %}
-
-<section class="home-about section-space container" aria-labelledby="home-about-title">
-  <p class="eyebrow">A note on the journal</p>
-  <h2 id="home-about-title">Life, literature, and the art of becoming.</h2>
-  <a class="text-link" href="/about/">About {{ site.author | escape }} and the journal <span aria-hidden="true">→</span></a>
-</section>

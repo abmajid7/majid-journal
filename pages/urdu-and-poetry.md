@@ -7,7 +7,6 @@ description: Urdu reflections and prose, presented right-to-left with Nastaliq t
 
 <section class="section-space container" aria-labelledby="page-title">
   <header class="article-header reading-column">
-    <p class="eyebrow">اردو</p>
     <h1 class="article-title" id="page-title">Urdu</h1>
     <p class="article-content">Reflective Urdu prose, presented right-to-left in Nastaliq typography.</p>
   </header>
@@ -15,7 +14,7 @@ description: Urdu reflections and prose, presented right-to-left with Nastaliq t
   {% if poems.size > 0 %}
     <div class="poetry-list">
       {% for entry in poems %}
-        {% include content-card.html item=entry label="Urdu" %}
+        {% include content-card.html item=entry %}
       {% endfor %}
     </div>
   {% else %}

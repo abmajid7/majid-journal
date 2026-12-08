@@ -1,14 +1,24 @@
 <footer class="site-footer">
-  <div class="container site-footer__top">
-    <div>
-      <p class="site-footer__title">{{ site.title }}</p>
-      <p class="site-footer__tagline">{{ site.tagline | escape }}</p>
+  <div class="container site-footer__main">
+    <div class="site-footer__identity">
+      <p class="site-footer__title"><em>{{ site.title }}</em></p>
+      <p class="site-footer__tagline">{{ site.description | escape }}</p>
     </div>
+    <nav class="site-footer__nav" aria-label="Footer navigation">
+      <a href="/journal/">Journal</a>
+      <a href="/my-own-words/">Reflections</a>
+      <a href="/urdu-and-poetry/">Urdu</a>
+      <a href="/quotes/">Quotations</a>
+      <a href="/bookshelf/">Bookshelf</a>
+      <a href="/photography/">Photography</a>
+      <a href="/about/">About</a>
+      <a href="/search/">Search</a>
+    </nav>
     {% include social-links.html %}
     <a class="back-to-top" href="#main-content">Back to the beginning ↑</a>
   </div>
   <div class="container site-footer__bottom">
-    <span>Words and notes by {{ site.author | escape }}</span>
+    <span>A journal by {{ site.author | escape }}</span>
     <span>© {{ site.time | date: "%Y" }} {{ site.author | escape }}</span>
   </div>
 </footer>

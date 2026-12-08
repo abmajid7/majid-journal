@@ -66,7 +66,7 @@
         link.textContent = item.title;
         heading.append(link);
         detail.className = "meta";
-        detail.textContent = [item.type, item.date].filter(Boolean).join(" · ");
+        detail.textContent = item.date || "";
         excerpt.lang = item.lang || "en";
         excerpt.dir = item.dir || "auto";
         excerpt.textContent = item.content.slice(0, 220);

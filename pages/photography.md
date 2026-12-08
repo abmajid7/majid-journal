@@ -15,7 +15,7 @@ description: Photographs and visual notes from Still Becoming.
   {% if photographs.size > 0 %}
     <div class="photo-grid">
       {% for entry in photographs %}
-        {% include content-card.html item=entry label="Photography" %}
+        {% include content-card.html item=entry %}
       {% endfor %}
     </div>
   {% else %}

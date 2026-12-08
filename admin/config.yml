@@ -39,6 +39,15 @@ collections:
           - { label: Closing signature, name: signature, widget: string, required: false }
           - { label: Majid's photograph, name: portrait, widget: image, required: false }
           - { label: Photograph description, name: portrait_alt, widget: string, required: false }
+      - name: homepage
+        label: Homepage
+        file: _data/homepage.yml
+        fields:
+          - { label: Show featured poetry, name: show_featured_poetry, widget: boolean, default: true }
+          - { label: Homepage Urdu poetry, name: urdu_poetry, widget: text }
+          - { label: English translation, name: english_translation, widget: text, required: false }
+          - { label: Poet's name or attribution, name: poet, widget: string }
+          - { label: Source / Reference, name: source, widget: string, required: false }
 
   - name: journal
     label: Journal

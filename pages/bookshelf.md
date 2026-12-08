@@ -15,7 +15,7 @@ description: Reading notes, book recommendations, and reviews.
   {% if reviews.size > 0 %}
     <div class="book-grid">
       {% for entry in reviews %}
-        {% include content-card.html item=entry label="Bookshelf" %}
+        {% include content-card.html item=entry %}
       {% endfor %}
     </div>
   {% else %}
