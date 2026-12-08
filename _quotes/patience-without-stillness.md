@@ -1,10 +1,13 @@
 ---
 layout: entry
-title: Patience Without Stillness
-date: 2026-12-07 04:11:00 +00:00
-attribution: "Original demonstration text — not a historical quotation"
-categories: [Demonstration, Patience]
-demo: true
+title: The Courage to Dare
+date: 2026-12-08 18:30:00 +05:30
+attribution: Seneca
+demo: false
+featured: false
+categories:
+  - Philosophy
+  - Courage
+  - Perseverance
 ---
-
-> Patience is not the absence of movement. It is movement without panic.
+It is not because things are difficult that we do not dare; it is because we do not dare that they are difficult.
