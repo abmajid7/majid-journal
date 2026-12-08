@@ -1,11 +1,13 @@
 ---
 layout: entry
-title: خاموشی کا کمرہ
-date: 2026-12-07 04:20:00 +00:00
+title: ""
+date: 2026-12-08 21:58:00 +05:30
 lang: ur
 dir: rtl
-categories: [Demonstration, Urdu]
-demo: true
+demo: false
+image: /assets/images/406499eb-27e5-44fa-b5ff-168478cbdbf5.jpeg
+categories:
+  - Demonstration
+  - Urdu
 ---
-
-کمرے میں خاموشی تھی، مگر لفظ جاگتے رہے۔ جو بات کہی نہ جا سکی، وہ آنکھوں میں ٹھہرتی رہی۔
+صبر کی جڑیں کڑوی ضرور محسوس ہوتی ہیں، مگر ان سے پھوٹنے والے پھل میں جو مٹھاس اور سکون ہوتا ہے، وہ کسی جلدی میں چنے گئے پھل میں نہیں مل سکتا۔
