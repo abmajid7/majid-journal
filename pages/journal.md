@@ -15,7 +15,7 @@ description: Personal journal entries and reflections by Majid.
   {% if journal_entries.size > 0 %}
     <div class="editorial-list">
       {% for entry in journal_entries %}
-        {% include content-card.html item=entry label="Journal" %}
+        {% include content-card.html item=entry %}
       {% endfor %}
     </div>
   {% else %}

@@ -1,4 +1,32 @@
 (() => {
+  const siteHeader = document.querySelector("[data-site-header]");
+  const menuToggle = siteHeader?.querySelector("[data-menu-toggle]");
+
+  if (siteHeader && menuToggle) {
+    siteHeader.dataset.menuReady = "true";
+
+    menuToggle.addEventListener("click", () => {
+      const isExpanded = menuToggle.getAttribute("aria-expanded") === "true";
+      menuToggle.setAttribute("aria-expanded", String(!isExpanded));
+      siteHeader.dataset.menuOpen = String(!isExpanded);
+    });
+
+    siteHeader.querySelectorAll(".site-nav a").forEach((link) => {
+      link.addEventListener("click", () => {
+        menuToggle.setAttribute("aria-expanded", "false");
+        siteHeader.dataset.menuOpen = "false";
+      });
+    });
+
+    siteHeader.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && menuToggle.getAttribute("aria-expanded") === "true") {
+        menuToggle.setAttribute("aria-expanded", "false");
+        siteHeader.dataset.menuOpen = "false";
+        menuToggle.focus();
+      }
+    });
+  }
+
   const pageUrl = () => window.location.href;
   const status = (element, message) => {
     const container = element.closest("article, section") || document;
@@ -42,11 +70,12 @@
   };
 
   document.addEventListener("click", async (event) => {
-    const copyLink = event.target.closest("[data-copy-link]");
-    const copyQuote = event.target.closest("[data-copy-quote]");
-    const copyFeaturedQuote = event.target.closest("[data-copy-quote-from]");
-    const shareLink = event.target.closest("[data-share-link]");
-    const randomLink = event.target.closest("[data-random-discovery]");
+    const target = event.target instanceof Element ? event.target : null;
+    const copyLink = target?.closest("[data-copy-link]");
+    const copyQuote = target?.closest("[data-copy-quote]");
+    const copyFeaturedQuote = target?.closest("[data-copy-quote-from]");
+    const shareLink = target?.closest("[data-share-link]");
+    const randomLink = target?.closest("[data-random-discovery]");
 
     try {
       if (copyLink) {
@@ -86,7 +115,7 @@
       }
     } catch (error) {
       if (copyLink || copyQuote || copyFeaturedQuote || shareLink || randomLink) {
-        status(event.target, "That action could not be completed.");
+        status(target, "That action could not be completed.");
         console.error(error);
       }
     }

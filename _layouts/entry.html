@@ -3,21 +3,8 @@ layout: default
 ---
 {% assign entry_words = content | strip_html | number_of_words %}
 {% assign entry_minutes = entry_words | divided_by: 220.0 | ceil %}
-<article class="entry section-space container{% if page.collection == 'quotes' %} entry--quote{% endif %}{% if page.collection == 'urdu_poetry' %} entry--poetry{% endif %}{% if page.collection == 'photos' %} entry--photo{% endif %}" lang="{{ site.lang | default: 'en' | escape }}" dir="ltr">
+<article class="entry section-space container{% if page.collection == 'quotes' %} entry--quote{% endif %}{% if page.collection == 'urdu_poetry' %} entry--poetry{% endif %}{% if page.collection == 'photos' %} entry--photo{% endif %}" lang="{{ page.lang | default: site.lang | escape }}" dir="{% if page.dir %}{{ page.dir | escape }}{% elsif page.lang == 'ur' %}rtl{% else %}ltr{% endif %}">
   <header class="article-header reading-column">
-    <p class="eyebrow">
-      {%- if page.collection == "posts" -%}
-        Journal
-      {%- elsif page.collection == "thoughts" -%}
-        Reflections
-      {%- elsif page.collection == "quotes" -%}
-        Quotations
-      {%- elsif page.collection == "urdu_poetry" -%}
-        اردو
-      {%- elsif page.collection == "book_reviews" -%}
-        Bookshelf entry
-      {%- endif -%}
-    </p>
     <h1 class="article-title" {% if page.collection == "urdu_poetry" %}lang="ur" dir="rtl"{% endif %}>{{ page.title | default: page.book_title | default: page.caption | default: "Untitled" | escape }}</h1>
     {% if page.subtitle %}<p class="article-subtitle">{{ page.subtitle | escape }}</p>{% endif %}
     <p class="meta">

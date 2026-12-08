@@ -1,5 +1,4 @@
 <article class="content-card{% if include.item.lang == 'ur' %} content-card--urdu{% endif %}">
-  <p class="eyebrow">{{ include.label | escape }}</p>
   <h3 class="content-card__title">
     <a href="{{ include.item.url }}">{{ include.item.title | default: include.item.book_title | default: include.item.caption | default: "Untitled" | escape }}</a>
   </h3>

@@ -15,7 +15,7 @@ description: Original writing, thoughts, and reflections by Majid.
   {% if thoughts.size > 0 %}
     <div class="editorial-list">
       {% for entry in thoughts %}
-        {% include content-card.html item=entry label="Reflections" %}
+        {% include content-card.html item=entry %}
       {% endfor %}
     </div>
   {% else %}
