@@ -1,10 +1,14 @@
 ---
 layout: entry
-title: Memory and Attention
-date: 2026-12-07 04:13:00 +00:00
-attribution: "Original demonstration text — not a historical quotation"
-categories: [Demonstration, Memory]
-demo: true
+title: The Pursuit of Knowledge
+date: 2026-12-08 18:26:00 +05:30
+attribution: Benjamin Franklin
+source: Poor Richard's Almanack
+lang: en
+demo: false
+categories:
+  - Knowledge
+  - Education
+  - Wisdom
 ---
-
-> Memory keeps more than events; it keeps the shape of the attention we gave them.
+> Being ignorant is not so much a shame, as being unwilling to learn.
