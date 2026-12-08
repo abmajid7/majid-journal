@@ -26,6 +26,11 @@
   };
 
   const quotationText = (root) => {
+    const cardContent = root.querySelector("[data-quote-text]");
+    const cardBlockquote = cardContent?.querySelector("blockquote");
+    if (cardBlockquote) return cardBlockquote.innerText.trim();
+    if (cardContent) return cardContent.innerText.trim();
+
     const blockquote = root.querySelector(".article-content blockquote");
     if (blockquote) return blockquote.innerText.trim();
 
@@ -61,9 +66,10 @@
         await copyText(quotation);
         status(copyFeaturedQuote, "Quotation copied.");
       } else if (shareLink) {
-        const title = document.querySelector("h1")?.innerText || document.title;
-        if (navigator.share) await navigator.share({ title, url: pageUrl() });
-        else await copyText(pageUrl());
+        const title = shareLink.dataset.shareTitle || document.querySelector("h1")?.innerText || document.title;
+        const url = shareLink.dataset.shareUrl || pageUrl();
+        if (navigator.share) await navigator.share({ title, url });
+        else await copyText(url);
         status(shareLink, navigator.share ? "Shared." : "Link copied.");
       } else if (randomLink) {
         const response = await fetch("/search.json");

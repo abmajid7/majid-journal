@@ -3,6 +3,7 @@ layout: entry
 title: The Beauty of Patience
 date: 2026-12-05 18:18:00 +05:30
 attribution: "Unknown "
+lang: ur
 categories:
   - patience
   - hope

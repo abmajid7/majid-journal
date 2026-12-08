@@ -39,7 +39,6 @@ description: A personal journal on life, literature, and the art of becoming.
           <p class="eyebrow">A recent entry</p>
           <h2 id="feature-title"><a href="{{ featured_entry.url }}">{{ featured_entry.title | escape }}</a></h2>
           <p class="meta"><time datetime="{{ featured_entry.date | date_to_xmlschema }}">{{ featured_entry.date | date: "%B %-d, %Y" }}</time>{% unless featured_entry.demo %} · {{ site.author | escape }}{% endunless %}</p>
-          {% if featured_entry.demo %}<p class="demo-badge">Demonstration content · not Majid's original writing</p>{% endif %}
           {% if featured_entry.excerpt %}<p class="feature-story__excerpt">{{ featured_entry.excerpt | markdownify | strip_html | normalize_whitespace | truncate: 250 | escape }}</p>{% endif %}
           <a class="text-link" href="{{ featured_entry.url }}">Continue reading <span aria-hidden="true">→</span></a>
         </div>
@@ -92,12 +91,13 @@ description: A personal journal on life, literature, and the art of becoming.
     {% assign featured_quote = recent_quotes | where: "featured", true | first %}
     {% assign featured_quote = featured_quote | default: recent_quotes.first %}
     <article class="quote-feature__card">
-      {% if featured_quote.demo %}<p class="demo-badge">Demonstration content · not Majid's original writing</p>{% endif %}
       <a class="quote-feature__link" href="{{ featured_quote.url }}" aria-label="Read {{ featured_quote.title | escape }}">
         <span class="quote-mark" aria-hidden="true">“</span>
         <h3>{{ featured_quote.title | escape }}</h3>
         <p lang="{{ featured_quote.lang | default: 'en' | escape }}" dir="{% if featured_quote.dir %}{{ featured_quote.dir | escape }}{% elsif featured_quote.lang == 'ur' or featured_quote.url contains '/quotes/' %}auto{% else %}ltr{% endif %}">{{ featured_quote.content | markdownify | strip_html | normalize_whitespace | truncate: 210 | escape }}</p>
-        {% if featured_quote.attribution %}<span class="meta">— {{ featured_quote.attribution | escape }}{% if featured_quote.source %}, {{ featured_quote.source | escape }}{% endif %}</span>{% endif %}
+        {% unless featured_quote.demo and featured_quote.attribution contains "Original demonstration text" %}
+          {% if featured_quote.attribution %}<span class="meta">— {{ featured_quote.attribution | escape }}{% if featured_quote.source %}, {{ featured_quote.source | escape }}{% endif %}</span>{% endif %}
+        {% endunless %}
       </a>
       <div class="quote-feature__actions">
         <a class="text-link" href="{{ featured_quote.url }}">Read this quotation <span aria-hidden="true">→</span></a>

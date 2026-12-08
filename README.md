@@ -43,9 +43,8 @@ index.md              Site homepage
 search.json           Generated collection search index
 ```
 
-Entries with `demo: true` are visibly marked as demonstration content. Remove
-those entries in Decap CMS or delete their specific collection files before
-launching; do not remove entries without the demonstration flag.
+The `demo` field remains available in the CMS and search index for internal
+content management, but its value is not displayed on the public website.
 
 The design system is in `assets/css/main.css`. Its CSS custom properties define
 the palette, type scale, spacing, borders and content widths; reusable classes

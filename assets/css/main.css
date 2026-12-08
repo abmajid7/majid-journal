@@ -7,10 +7,20 @@
   --ink-soft: #66655c;
   --olive: #65704f;
   --olive-deep: #414b38;
-  --clay: #9c684d;
+  --clay: #765630;
   --rule: #d7d1c4;
   --white: #fffefa;
-  --focus: #80533d;
+  --focus: #765630;
+  --button-background: var(--olive-deep);
+  --button-foreground: var(--white);
+  --selection-foreground: var(--white);
+  --thoughts-background: var(--olive-deep);
+  --thoughts-border: rgb(255 254 250 / 28%);
+  --quote-action-border: rgb(41 42 37 / 22%);
+  --quote-sage: #e4e9dc;
+  --quote-beige: #eee5d7;
+  --quote-blue: #e1e8eb;
+  --quote-ivory: #f4f0e7;
   --display: "EB Garamond", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
   --body: "Manrope", "Avenir Next", Avenir, sans-serif;
   --urdu: "Noto Nastaliq Urdu", "Noto Naskh Arabic", "Urdu Typesetting", serif;
@@ -126,7 +136,7 @@ hr {
 
 ::selection {
   background: var(--olive-deep);
-  color: var(--white);
+  color: var(--selection-foreground);
 }
 
 .container {
@@ -163,20 +173,6 @@ hr {
 .meta {
   color: var(--ink-soft);
   letter-spacing: .04em;
-}
-
-.demo-badge {
-  display: inline-block;
-  width: fit-content;
-  margin: 0 0 var(--space-2);
-  padding: .2rem .45rem;
-  border: 1px solid var(--clay);
-  color: #70452f;
-  font-family: var(--body);
-  font-size: .65rem;
-  font-weight: 700;
-  letter-spacing: .04em;
-  line-height: 1.5;
 }
 
 .site-header {
@@ -562,7 +558,7 @@ hr {
 }
 
 .thoughts-section {
-  background: var(--olive-deep);
+  background: var(--thoughts-background);
   color: var(--paper-light);
 }
 
@@ -591,7 +587,7 @@ hr {
   display: block;
   min-height: 15rem;
   padding: var(--space-3);
-  border: 1px solid rgb(255 254 250 / 28%);
+  border: 1px solid var(--thoughts-border);
 }
 
 .thoughts-grid .content-card__title {
@@ -605,7 +601,7 @@ hr {
 }
 
 .quote-feature {
-  background: #e9e2d4;
+  background: var(--paper-deep);
 }
 
 .quote-feature__inner {
@@ -660,6 +656,7 @@ hr {
 }
 
 .quote-feature__card [dir="auto"]:dir(rtl),
+.quote-card__text:dir(rtl),
 .quote-list .content-card__excerpt:dir(rtl),
 .entry--quote .article-content:dir(rtl) {
   font-family: var(--urdu);
@@ -679,6 +676,162 @@ hr {
   color: var(--ink);
   font-size: clamp(1.5rem, 1.2rem + 1vw, 2.2rem);
   line-height: 1.55;
+}
+
+.quote-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.quote-card {
+  display: flex;
+  min-width: 0;
+  min-height: 22rem;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(1.5rem, 3.5vw, 2.75rem);
+  border-radius: .75rem;
+}
+
+.quote-card:nth-child(4n + 1) {
+  background: var(--quote-sage);
+}
+
+.quote-card:nth-child(4n + 2) {
+  background: var(--quote-beige);
+}
+
+.quote-card:nth-child(4n + 3) {
+  background: var(--quote-blue);
+}
+
+.quote-card:nth-child(4n) {
+  background: var(--quote-ivory);
+}
+
+.quote-card__title {
+  order: 0;
+  margin: 0;
+  font-family: var(--body);
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .1em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.quote-card__title a {
+  color: var(--ink-soft);
+  text-decoration: none;
+}
+
+.quote-card__title a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--clay);
+  text-underline-offset: .3em;
+}
+
+.quote-card__mark {
+  order: 2;
+  height: 3.7rem;
+  margin-top: var(--space-3);
+  color: var(--clay);
+  font-family: var(--display);
+  font-size: 6rem;
+  line-height: .9;
+}
+
+.quote-card__text {
+  order: 3;
+  width: 100%;
+  margin-block: var(--space-2) var(--space-3);
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: clamp(1.55rem, 1.25rem + 1.2vw, 2.15rem);
+  line-height: 1.45;
+  text-align: start;
+}
+
+.quote-card__text > :first-child {
+  margin-top: 0;
+}
+
+.quote-card__text > :last-child {
+  margin-bottom: 0;
+}
+
+.quote-card__text blockquote {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: inherit;
+}
+
+.quote-card__text img {
+  width: auto;
+  max-height: 8rem;
+  margin: 0 auto var(--space-3);
+  object-fit: contain;
+}
+
+.quote-card__attribution {
+  order: 4;
+  margin: auto 0 0;
+  padding-top: var(--space-2);
+  color: var(--ink-soft);
+  font-family: var(--body);
+  font-size: .78rem;
+  letter-spacing: .04em;
+}
+
+.quote-card__actions {
+  display: flex;
+  order: 5;
+  align-self: flex-end;
+  gap: .35rem;
+  margin-top: var(--space-3);
+}
+
+.quote-card__action {
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  place-items: center;
+  padding: .55rem;
+  border: 1px solid var(--quote-action-border);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: color var(--quiet-transition), border-color var(--quiet-transition);
+}
+
+.quote-card__action:hover {
+  border-color: var(--ink-soft);
+  color: var(--ink);
+}
+
+.quote-card__action svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.quote-card--urdu .quote-card__mark {
+  align-self: flex-end;
+}
+
+.quote-card--urdu .quote-card__text {
+  font-family: var(--urdu);
+  font-size: clamp(1.45rem, 1.2rem + .8vw, 1.9rem);
+  line-height: 2.2;
+  text-align: right;
+}
+
+.quote-card--urdu .quote-card__attribution {
+  align-self: flex-end;
+  text-align: right;
 }
 
 .poetry-section {
@@ -1103,10 +1256,10 @@ hr {
   align-items: center;
   justify-content: center;
   padding: .7rem 1.1rem;
-  border: 1px solid var(--olive-deep);
+  border: 1px solid var(--button-background);
   border-radius: 0;
-  background: var(--olive-deep);
-  color: var(--white);
+  background: var(--button-background);
+  color: var(--button-foreground);
   font: inherit;
   font-size: .8rem;
   cursor: pointer;
@@ -1277,6 +1430,56 @@ hr {
   font-size: 1.15rem;
 }
 
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --paper: #1d201b;
+    --paper-light: #252922;
+    --paper-deep: #2c3028;
+    --ink: #f3efe6;
+    --ink-soft: #c2bdb2;
+    --olive: #d4b88c;
+    --olive-deep: #d4b88c;
+    --clay: #d4b88c;
+    --rule: #45483f;
+    --focus: #d4b88c;
+    --button-background: #d4b88c;
+    --button-foreground: #292a25;
+    --selection-foreground: #292a25;
+    --thoughts-background: #292e27;
+    --thoughts-border: rgb(243 239 230 / 24%);
+    --quote-action-border: rgb(243 239 230 / 35%);
+    --quote-sage: #30382f;
+    --quote-beige: #3b342a;
+    --quote-blue: #2c363a;
+    --quote-ivory: #2f302b;
+  }
+
+  .thoughts-section {
+    color: var(--ink);
+  }
+
+  .thoughts-section .eyebrow,
+  .thoughts-section .section-more,
+  .thoughts-section .text-link {
+    color: var(--clay);
+  }
+
+  .thoughts-section h2,
+  .thoughts-section .section-heading__description,
+  .thoughts-section .content-card__title,
+  .thoughts-section .content-card__title a,
+  .thoughts-section .content-card__excerpt,
+  .thoughts-section .meta {
+    color: var(--ink);
+  }
+
+  .skip-link {
+    background: var(--paper-light);
+    color: var(--ink);
+  }
+}
+
 @media (max-width: 58rem) {
   .site-header__inner {
     align-items: flex-start;
@@ -1398,6 +1601,15 @@ hr {
   .book-grid,
   .photo-grid {
     grid-template-columns: 1fr;
+  }
+
+  .quote-list {
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+  }
+
+  .quote-card {
+    min-height: 19rem;
   }
 
   .thoughts-grid .content-card {
