@@ -1,10 +1,13 @@
 ---
 layout: entry
-title: What an Apology Owes
-date: 2026-12-07 04:15:00 +00:00
-attribution: "Original demonstration text — not a historical quotation"
-categories: [Demonstration, Relationships]
-demo: true
+title: The Winning Mindset
+date: 2026-12-08 18:35:00 +05:30
+attribution: Shiv Khera
+source: You Can Win
+demo: false
+categories:
+  - Success
+  - Mindset
+  - Personal Growth
 ---
-
-> An apology is a door; changed behavior is the path through it.
+Winners don't do different things, they do things differently.
