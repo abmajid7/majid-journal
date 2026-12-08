@@ -1,6 +1,6 @@
 ---
 layout: entry
-title: ""
+title: "صبر "
 date: 2026-12-08 21:58:00 +05:30
 lang: ur
 dir: rtl
