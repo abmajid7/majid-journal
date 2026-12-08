@@ -23,12 +23,13 @@ layout: default
     <p class="meta">
       <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
       {%- if page.author and page.demo != true %} · {{ page.author | replace: "Abdul Majid", site.author | escape }}{% endif -%}
-      {%- if page.attribution %} · {{ page.attribution | strip | escape }}{% endif -%}
+      {%- unless page.demo and page.attribution contains "Original demonstration text" -%}
+        {%- if page.attribution %} · {{ page.attribution | strip | escape }}{% endif -%}
+      {%- endunless -%}
       {%- if page.poet %} · {{ page.poet | escape }}{% endif -%}
       {%- if page.reviewer and page.demo != true %} · {{ page.reviewer | replace: "Abdul Majid", site.author | escape }}{% endif -%}
       {%- if page.collection == "posts" and entry_minutes > 0 %} · {{ entry_minutes }} min read{% endif -%}
     </p>
-    {% if page.demo %}<p class="demo-badge">Demonstration content · not Majid's original writing</p>{% endif %}
     {% if page.genre %}<p class="meta">{{ page.genre | escape }}</p>{% endif %}
     {% if page.reading_status %}<p class="meta">{{ page.reading_status | escape }}</p>{% endif %}
     {% if page.rating %}<p class="meta" aria-label="Rating: {{ page.rating }} out of 5">{{ page.rating }} / 5</p>{% endif %}

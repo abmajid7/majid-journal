@@ -1,0 +1,29 @@
+<article class="quote-card{% if include.item.lang == 'ur' %} quote-card--urdu{% endif %}">
+  <h2 class="quote-card__title">
+    <a href="{{ include.item.url }}">{{ include.item.title | default: "Untitled" | escape }}</a>
+  </h2>
+  <span class="quote-card__mark" aria-hidden="true">“</span>
+  <div class="quote-card__text" lang="{{ include.item.lang | default: 'en' | escape }}" dir="{% if include.item.dir %}{{ include.item.dir | escape }}{% elsif include.item.lang == 'ur' %}rtl{% else %}auto{% endif %}" data-quote-text>
+    {{ include.item.content | markdownify }}
+  </div>
+  {% unless include.item.demo and include.item.attribution contains "Original demonstration text" %}
+    {% if include.item.attribution %}<p class="quote-card__attribution">{{ include.item.attribution | strip | escape }}</p>{% endif %}
+  {% endunless %}
+  <div class="quote-card__actions" aria-label="Quotation actions">
+    <button class="quote-card__action" type="button" data-copy-quote aria-label="Copy quotation" title="Copy quotation">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="8" y="8" width="12" height="13" rx="2"></rect>
+        <path d="M16 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h2"></path>
+      </svg>
+    </button>
+    <button class="quote-card__action" type="button" data-share-link data-share-url="{{ site.url }}{{ include.item.url }}" data-share-title="{{ include.item.title | default: site.title | escape }}" aria-label="Share quotation" title="Share quotation">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="18" cy="5" r="3"></circle>
+        <circle cx="6" cy="12" r="3"></circle>
+        <circle cx="18" cy="19" r="3"></circle>
+        <path d="m8.7 10.7 6.6-4.4M8.7 13.3l6.6 4.4"></path>
+      </svg>
+    </button>
+    <span class="visually-hidden" aria-live="polite" data-action-status></span>
+  </div>
+</article>

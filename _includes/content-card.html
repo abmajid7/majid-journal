@@ -1,6 +1,5 @@
 <article class="content-card{% if include.item.lang == 'ur' %} content-card--urdu{% endif %}">
   <p class="eyebrow">{{ include.label | escape }}</p>
-  {% if include.item.demo %}<p class="demo-badge">Demonstration content · for review</p>{% endif %}
   <h3 class="content-card__title">
     <a href="{{ include.item.url }}">{{ include.item.title | default: include.item.book_title | default: include.item.caption | default: "Untitled" | escape }}</a>
   </h3>
@@ -15,7 +14,9 @@
   <p class="meta">
     {% if include.item.date %}<time datetime="{{ include.item.date | date_to_xmlschema }}">{{ include.item.date | date: "%B %-d, %Y" }}</time>{% endif %}
     {%- if include.item.author and include.item.demo != true %} · {{ include.item.author | replace: "Abdul Majid", site.author | escape }}{% endif -%}
-    {%- if include.item.attribution %} · {{ include.item.attribution | escape }}{% endif -%}
+    {%- unless include.item.demo and include.item.attribution contains "Original demonstration text" -%}
+      {%- if include.item.attribution %} · {{ include.item.attribution | escape }}{% endif -%}
+    {%- endunless -%}
     {%- if include.item.poet %} · {{ include.item.poet | escape }}{% endif -%}
     {%- if include.item.reviewer and include.item.demo != true %} · {{ include.item.reviewer | replace: "Abdul Majid", site.author | escape }}{% endif -%}
     {%- if include.item.book_author %} · {{ include.item.book_author | escape }}{% endif -%}

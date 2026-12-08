@@ -15,7 +15,7 @@ description: Selected quotations and reading notes.
   {% if quotations.size > 0 %}
     <div class="quote-list">
       {% for entry in quotations %}
-        {% include content-card.html item=entry label="Quotation" %}
+        {% include quote-card.html item=entry %}
       {% endfor %}
     </div>
   {% else %}
