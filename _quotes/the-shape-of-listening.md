@@ -1,10 +1,13 @@
 ---
 layout: entry
-title: The Shape of Listening
-date: 2026-12-07 04:12:00 +00:00
-attribution: "Original demonstration text — not a historical quotation"
-categories: [Demonstration, Relationships]
-demo: true
+title: The Unconquerable Spirit
+date: 2026-12-08 18:33:00 +05:30
+attribution: Alfred Lord Tennyson
+source: Ulysses
+demo: false
+categories:
+  - Determination
+  - Ambition
+  - Perseverance
 ---
-
-> To listen well is to make room for a meaning that did not arrive in our own words.
+Life is a continuous journey of discovery, learning and refusing to surrender.
