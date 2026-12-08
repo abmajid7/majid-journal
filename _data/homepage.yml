@@ -1,7 +1,8 @@
 show_featured_poetry: true
-urdu_poetry: |-
-  ہزاروں خواہشیں ایسی کہ ہر خواہش پہ دم نکلے
-  بہت نکلے مرے ارمان لیکن پھر بھی کم نکلے
-english_translation: A thousand longings, each worth dying for; many of mine were met, and still too few.
-poet: Mirza Ghalib
+urdu_poetry: |2
+   نہیں ہے ناامید اقبال اپنی کشتِ ویراں سےذرا نم ہو تو یہ مٹی بہت زرخیز ہے ساقی
+english_translation: |-
+  Iqbal has not lost hope in his barren field;
+  With just a little moisture, this soil is remarkably fertile, O cupbearer.
+poet: Allama Muhammad Iqbal
 source: ""
